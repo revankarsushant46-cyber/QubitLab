@@ -74,3 +74,9 @@ Work in the **compiler's Statevector tab** to inspect the current 16-qubit job. 
 For static hosting, copy only Workbench.html and Qubit Lab.html into the web root. Keep their filenames and set Workbench.html as the default document. This serves a saved compilation and the interactive browser simulator. Launch the local companion for fresh Qiskit runs and Blood Browser checks.
 
 
+
+## Placement objectives and finite Pareto frontier
+
+For an explicitly calibrated profile with the `weighted` layout, set `objective` to `gate-error` (default), `duration`, or `two-qubit`. All four Qiskit optimization levels compile the same finite set of identity, auto and distinct heuristic layouts with the configured seed. Gate-error priority ranks accumulated negative log-success, then estimated duration, then native two-qubit count, then depth. Duration priority ranks duration followed by loss, depth-independent two-qubit count, then depth. Two-qubit priority ranks two-qubit count, loss, duration, then depth. Full objective ties preserve enumeration order.
+
+The JSON report exposes each calibrated candidate's `loss`, `ns`, `two`, `depth`, `pareto`, and the selected `objective`. A candidate is non-dominated if no other compiled candidate is no worse in loss, time and two-qubit gate count and strictly better in at least one. This is an exact comparison of the computed model floats, not physical measurements or proof over all placements. The offline bundled example predates the explicit objective fields; its frontier is computed from its saved positive scores/time/2Q counts.

@@ -1,0 +1,8 @@
+# Instrument Slate
+Qubit Lab is an engineering workbench, not a marketing page. The operator is reading numerical traces in a brightly lit workspace; use restrained warm mineral whites, graphite-green editor surfaces, and petrol teal primary controls. Amber identifies critical timing/phase states, blue identifies rotation gates, and errors remain red. Color alone never communicates proof or candidate status.
+
+- Layout: full viewport width, 12–28px edge margins, 14px working gutters; compiler target/editor left with trace and map to the right, then one-column below 930px. Simulator prioritizes the trace or circuit and its Bloch sphere rather than centering a narrow viewport. Overflow belongs in circuit, table, and nav regions.
+- Surfaces: low-elevation pale mineral panels with fine single borders (11px radius), recessed code pane in deep graphite (#152c2e), dark sphere with visible geometric grid. No decorative star dots, gradients only where they show actual Bloch globe shading.
+- Color: #0b6d66 primary, #f0f3f2 workspace, #fcfdfc panel, #d9e3df dividers, #142c2c body text. Teal focus and selected rows; orange critical paths remain semantically distinct. Text labels and marker shapes distinguish candidate states.
+- Type: Segoe UI Variable / Segoe UI / system sans; Consolas/Cascadia for code and quantitative traces. Tabular numerals, modest heading scale. Buttons honor keyboard focus and reduced motion.
+- Signature interaction: click a gate to illuminate physical sites and read start/duration. Candidate comparison shows actual calibrated scores against times and a three-metric Pareto table, never decorative analytics.
