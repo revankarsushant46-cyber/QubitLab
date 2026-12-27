@@ -6,6 +6,7 @@ import numpy as np
 import qiskit
 from qiskit import qasm3, transpile, qpy
 from qiskit.quantum_info import Operator, Statevector
+from verification import verify_probes, PROBE_THRESHOLD
 
 def require(condition, message):
     if not condition:
@@ -150,7 +151,8 @@ def analyze(spec):
     out=dict(qiskit=qiskit.__version__,n=n,edges=edges,logical=summarize(qc,clock),variants=[],
              digest=hashlib.sha256(src.encode('utf8')).hexdigest(),snap=snapshot(qc,qc.size()))
     full=n<=7
-    ref=Operator(qc).data if full else Statevector.from_instruction(qc).data
+    ref=Operator(qc).data if full else None
+    probe_refs={}
     options={'target':device} if lookup else {'basis_gates':['rz','sx','x',basis],'coupling_map':cmap or None}
     if layout=='weighted':
         candidates=candidate_layouts(qc,lookup,seed)
@@ -181,16 +183,21 @@ def analyze(spec):
                 for i,row in enumerate(trials)])
         init=phys.layout.initial_index_layout() if phys.layout else list(range(n))
         final=phys.layout.final_index_layout() if phys.layout else list(range(n))
-        vec=Operator.from_circuit(phys).data if full else Statevector.from_circuit(phys).data
-        overlap=np.vdot(ref,vec)
-        diff=float(np.max(abs(vec-ref*np.exp(1j*np.angle(overlap)))))
         require(all(sorted(x['q']) in edges for x in data['ops'] if len(x['q'])==2),'Transpiler emitted a nonlocal operation.')
         physical=qc.__class__(n)
         physical.compose(phys,inplace=True)
+        if full:
+            vec=Operator.from_circuit(phys).data
+            overlap=np.vdot(ref,vec)
+            diff=float(np.max(abs(vec-ref*np.exp(1j*np.angle(overlap)))))
+            verification=dict(method='full-operator',phase_alignment='operator')
+        else:
+            verification=verify_probes(qc,physical,init,final,probe_refs)
+            diff=max(p['error'] for p in verification['probes'])
         buf=io.BytesIO()
         qpy.dump(phys,buf)
         data.update(level=level,initial=init,final=final,error=diff,full=full,
-                    valid=diff<1e-8,qasm=qasm3.dumps(physical),qpy=base64.b64encode(buf.getvalue()).decode('ascii'))
+                    valid=diff<PROBE_THRESHOLD,verification=verification,qasm=qasm3.dumps(physical),qpy=base64.b64encode(buf.getvalue()).decode('ascii'))
         out['variants'].append(data)
     return out
 
