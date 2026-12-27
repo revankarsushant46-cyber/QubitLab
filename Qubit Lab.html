@@ -431,8 +431,8 @@ function trace(){
 }
 function traceHelp(){modal('Read state evolution','<p>Each column is a snapshot of the full state after one operation. Read left to right. Each row is one possible bit string, with q0 on the right.</p><p>Filled area gives the probability. The hand points right at zero phase, up at +90° and left at 180°. An empty outline means zero amplitude. Only relative phase affects measurement predictions.</p><p>The sphere displays a single reduced qubit. Purity is 1 for a pure qubit and ½ for a maximally mixed qubit. The correlation panel shows the Z covariance, which can miss correlations in other bases.</p>')}
 function disk(s,k){
- let p=s.p[k],phase=Math.atan2(s.i[k],s.r[k]),r=22*Math.sqrt(p),hue=(260-phase*180/Math.PI+360)%360;
- return `<svg viewBox="0 0 52 52" width="50" height="50" aria-hidden="true"><circle cx="26" cy="26" r="22" stroke="#cbd4eb" fill="#f7f9ff"/>${p>1e-14?`<circle cx="26" cy="26" r="${r}" fill="hsl(${hue} 76% 65%)"/><line x1="26" y1="26" x2="${26+21*Math.cos(phase)}" y2="${26-21*Math.sin(phase)}" stroke="#151c40" stroke-width="2.2" stroke-linecap="round"/><circle cx="26" cy="26" r="2.4" fill="#151c40"/>`:''}</svg>`
+ let p=s.p[k],phase=Math.atan2(s.i[k],s.r[k]),r=22*Math.sqrt(p),hue=(170-phase*180/Math.PI+360)%360;
+ return `<svg viewBox="0 0 52 52" width="50" height="50" aria-hidden="true"><circle cx="26" cy="26" r="22" stroke="#cbd4eb" fill="#f7f9ff"/>${p>1e-14?`<circle cx="26" cy="26" r="${r}" fill="hsl(${hue} 60% 56%)"/><line x1="26" y1="26" x2="${26+21*Math.cos(phase)}" y2="${26-21*Math.sin(phase)}" stroke="#151c40" stroke-width="2.2" stroke-linecap="round"/><circle cx="26" cy="26" r="2.4" fill="#151c40"/>`:''}</svg>`
 }
 function timeline(){
  const width=Math.max(innerWidth<540?46:65,Math.min(91,(el('timeline').clientWidth-78)/frames.length)),N=1<<c.n;

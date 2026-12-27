@@ -29,7 +29,7 @@ These are local results from [the included job](calibrated-job.json) with seed 4
 
 ## Calibrated design trade-offs
 
-For a calibrated target, **Search placements** evaluates identity, Qiskit auto and distinct error-aware starting layouts. Rank the actual compiled candidates by maximum gate score, minimum estimated ASAP time, or minimum two-qubit gate count. Default ranking uses unrounded negative log-success (so long circuits remain distinguishable even when the displayed product rounds to zero); ties favor duration, two-qubit count, then depth. Each alternate objective uses the remaining metrics as deterministic tie-breakers.
+For a calibrated target, **Search layouts** evaluates identity, Qiskit auto and distinct error-aware starting layouts. Rank the actual compiled candidates by maximum gate score, minimum estimated ASAP time, or minimum two-qubit gate count. Default ranking uses unrounded negative log-success (so long circuits remain distinguishable even when the displayed product rounds to zero); ties favor duration, two-qubit count, then depth. Each alternate objective uses the remaining metrics as deterministic tie-breakers.
 
 Compare layouts shows the measured-on-model points and the three-objective non-dominated frontier for the finite candidate set. No claim is made of globally optimal placement or measured hardware fidelity. The selected candidate still undergoes the same operator or all-zero-state equivalence check, and its schedule and QPY are exportable. The optional `objective` field accepts `gate-error` (default), `duration` or `two-qubit`; alternate objectives require a calibration and `layout: "weighted"`.
 
