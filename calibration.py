@@ -114,7 +114,7 @@ def score(phys, lookup):
 # Rank only the layouts that were actually compiled, never the unsearched space.
 OBJECTIVES = {
     'gate-error': lambda row: (row['loss'], row['ns'], row['two'], row['depth']),
-    'duration': lambda row: (row['ns'], row['loss'], row['depth'], row['two']),
+    'duration': lambda row: (row['ns'], row['loss'], row['two'], row['depth']),
     'two-qubit': lambda row: (row['two'], row['loss'], row['ns'], row['depth']),
 }
 
