@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qubit Lab · Quantum playground</title>
+<style>
+*{box-sizing:border-box} :root{font:15px/1.45 'Segoe UI',system-ui,sans-serif;color:#172139;background:#f4f6fa;--ink:#172139;--mut:#566580;--vio:#5741d9;--line:#dfe4ef;--soft:#eeebff;--mono:Consolas,monospace;accent-color:var(--vio);scrollbar-color:#bbc3d5 transparent}
+body,h1,h2,h3,p{margin:0}body{min-height:100vh}::selection{background:#cfc6ff;color:#161336}button,input,select{font:inherit;color:inherit}button,select,a{cursor:pointer}button,select,input[type=number]{background:white;border:1px solid #d6dcea;border-radius:8px;padding:9px 14px;font-size:14px;font-weight:600;min-height:39px}
+button,a.link{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .16s,border-color .16s,transform .16s}button:hover,select:hover{border-color:#9285eb;background:#f6f5ff}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #9083ff;outline-offset:3px}button:disabled{opacity:.48;cursor:default;transform:none}button svg,.ico{width:18px;height:18px;flex:none}button.primary{background:var(--vio);border-color:var(--vio);color:white}button.primary:hover{background:#4231be}button.flat,.nav button,.titleBtn{background:none;border:0}button.flat{color:var(--mut);padding:7px 9px;min-height:33px}button.flat:hover,.nav button:hover,.titleBtn:hover{color:var(--vio);background:#f1efff}button.small,select.small{min-height:32px;font-size:13px;padding:6px 10px}.row,.spread,.nav,.brand,.actions,.line,.tools{display:flex;align-items:center;gap:12px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1}.mut,p{color:var(--mut)}p{max-width:68ch}small,.smalltext{font-size:13px;color:var(--mut)}.mono,code{font:15px var(--mono);font-variant-numeric:tabular-nums}strong{font-weight:600}a{color:var(--vio);text-underline-offset:3px}
+header{background:white;border-bottom:1px solid var(--line)}.bar,main{margin:auto;width:min(1232px,92%)}.bar{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:22px;font-weight:700;letter-spacing:-.8px;white-space:nowrap;gap:9px}.mark{width:37px;height:37px}.nav{gap:9px;align-self:stretch}.nav button{border-radius:0;position:relative;color:var(--mut);font-weight:550;padding:0 13px;height:100%}.nav button.on{color:var(--vio)}.nav button.on:after{content:'';position:absolute;inset:auto 10px -1px;height:3px;background:var(--vio);border-radius:4px}.status{border-radius:22px;font-size:13px;padding:8px 13px;min-height:35px}.dot{width:8px;height:8px;display:inline-block;background:#929db1;border-radius:50%}.ok{background:#16ac83}.intro{margin:28px 0 23px}.intro p{margin-top:5px}.titleBtn,h1{font-size:30px;letter-spacing:-.95px;font-weight:650;line-height:1.27}.titleBtn{padding:0 5px 0 0;gap:10px}.titleBtn svg{width:22px;height:22px;color:var(--mut)}.actions{gap:9px}.actions button{min-height:43px}.grid{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(360px,1fr);gap:21px;align-items:stretch}.stack{display:flex;flex-direction:column;gap:20px;min-width:0}.panel{background:white;border:1px solid var(--line);border-radius:16px;min-width:0;padding:22px 24px}h2{font-size:18px;font-weight:650;letter-spacing:-.4px}h3{font-size:16px;font-weight:600}.tools{gap:3px}.palette{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.gate{padding:0 6px;min-width:40px;min-height:39px;line-height:1;font:600 16px var(--mono);border:1px solid #cdc4ff;color:#5538bd;background:#f0ecff;border-radius:8px}.gate.rot{background:#e4f5ff;color:#126093;border-color:#b4dff8}.gate.phase{color:#a04420;background:#fff0e1;border-color:#f6cda8}.gate.cx{background:#ddf6ee;border-color:#b5e5d5;color:#116747}.gate:hover{border-color:currentColor}.gate.sel{outline:2px solid var(--vio);outline-offset:3px}.board{background:radial-gradient(#d9dfea .85px,transparent 1px) 0 0/14px 14px,#f8f9fc;border-block:1px solid var(--line);margin:0 -24px;overflow:auto;padding:15px 24px}.rail{display:grid;grid-template-columns:88px 1fr 43px;align-items:center;min-width:max-content;position:relative;height:69px}.wire{position:relative;display:flex;align-items:center;height:100%;padding:0 18px;gap:26px}.wire:before{content:"";position:absolute;inset:50% 0 auto 0;height:2px;background:#8291ac}.slot{position:relative;width:44px;height:42px;display:grid;place-items:center;flex:none}.slot button{width:43px;height:42px;z-index:2}.slot .rot{background:#d8eeff}.slot .add{border:1px dashed #9aabc3;background:white;color:#63708a;padding:0}.slot .add:hover{color:var(--vio);border-color:var(--vio)}.slot .control{background:#116747;border:0;min-height:14px;height:14px;width:14px;padding:0;border-radius:50%}.connector{position:absolute;top:50%;width:2px;background:#116747;z-index:1}.ket{font:20px Cambria,Georgia,serif}.labelQ{padding:4px 7px;min-height:30px;font-family:var(--mono);background:#fff}.readout{background:white;border:1px solid #c9d1e0;display:grid;place-items:center;border-radius:8px;height:39px;color:#53647f}.readout svg{height:23px;width:23px}.editor{padding-top:18px}.editor p{font-size:14px;margin-top:5px}.range{display:flex;align-items:center;gap:15px;margin-top:14px}.range input[type=range]{width:100%;min-width:60px;cursor:pointer;height:6px;margin:0}.range input[type=number]{width:77px;font:16px var(--mono);min-height:36px;padding:6px 7px}.range span{font-size:14px;color:var(--mut)}.measure{flex:1}.bars{margin:20px 0;display:grid;gap:13px}.barrow{display:grid;grid-template-columns:52px 1fr 72px;align-items:center;gap:12px}.track{background:#edf0f7;border-radius:5px;height:16px;overflow:hidden}.fill{height:100%;border-radius:5px;background:var(--vio);transition:width .2s cubic-bezier(.22,1,.36,1)}.barrow:nth-child(even) .fill{background:#15889b}.barrow .mono{text-align:right}.legend{border-top:1px solid var(--line);padding-top:13px;font-size:13px;color:var(--mut)}.switch{display:flex;gap:3px;padding:3px;background:#eef1f7;border-radius:9px}.switch button{padding:5px 10px;border:0;min-height:28px;font-size:13px;color:var(--mut);background:transparent}.switch .on{background:white;color:var(--vio);box-shadow:0 1px 3px #27335a1e}
+.space{display:flex;flex-direction:column;position:relative;background:radial-gradient(ellipse at 44% 43%,#24396c,#142346 50%,#0e1934 93%);color:#f7fbff;border:0;overflow:hidden}.space select,.space button{background:#ffffff0d;color:white;border-color:#ffffff40}.space option{background:#1b264d}.space select:hover,.space button:hover{background:#ffffff21}.space p,.space small{color:#b9c8e6}.space .legend{border-color:#ffffff26}.space .spread{gap:8px}.universe{flex:1;display:grid;place-items:center;min-height:340px}.universe svg{width:100%;height:auto;max-height:420px;touch-action:none;cursor:grab;user-select:none}.universe svg:active{cursor:grabbing}.coords{display:grid;grid-template-columns:repeat(3,1fr);padding:18px 0;border-block:1px solid #ffffff25;text-align:center}.coords span{font:17px var(--mono);font-variant-numeric:tabular-nums}.coords span+span{border-left:1px solid #ffffff34}.coords b{font-weight:500;color:#85e6fa}.coords b.y{color:#b8a6ff}.coords b.z{color:#ffbf85}.space .caption{padding:17px 0 2px;min-height:80px;font-size:14px}.caption strong{display:block;margin-bottom:4px;color:white;font-size:15px}.foot{margin:18px 0 28px;font-size:13px;color:var(--mut)}
+dialog{width:min(650px,94%);padding:25px;border:none;border-radius:18px;color:var(--ink);max-height:88vh}dialog::backdrop{background:#0d16366e}dialog h2{font-size:22px}dialog .body{margin-top:17px}dialog p,.prose p{margin:10px 0}.list{display:grid;gap:0;margin-top:12px}.item{padding:15px 4px;border:0;border-top:1px solid var(--line);border-radius:0;white-space:normal;text-align:left;justify-content:space-between;font-size:15px;text-decoration:none}.item small{display:block;font-weight:400;margin-top:4px}.item:hover{background:#f6f6ff}.notice{background:#ebeaff;padding:16px 19px;margin-bottom:18px;border-radius:12px;color:#352885}.notice p{margin-top:3px;color:#494875}.chart{width:100%;max-height:360px;display:block}.flow{padding:15px 0}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);border-radius:9px;padding:13px 18px;color:#fff;background:#172343;z-index:99;max-width:90vw}#toast:empty{display:none}.strip{display:grid;grid-template-columns:100px repeat(12,minmax(39px,1fr));gap:6px;align-items:center;min-width:660px}.cell{font:16px var(--mono);min-height:42px;padding:8px 3px;text-align:center;border-radius:6px;background:#eef1f8;display:grid;place-items:center}.kept{background:#d8f8ef;color:#076f52}.lost{background:#f2f2f6;color:#707589}.scroll{overflow:auto}.rule{height:1px;background:var(--line);margin:18px 0}.meta{margin-top:14px;font-size:14px}.metric{font-size:24px;font-weight:600;letter-spacing:-.6px}.linkrow{display:flex;gap:14px;align-items:center}.prose{max-width:900px}.dense p{font-size:14px}.kbd{background:#eef2fb;padding:2px 5px;border-radius:4px}
+@media(max-width:1100px){.bar,main{width:95%}.nav{gap:0}.nav button{padding:0 9px}.grid{gap:16px;grid-template-columns:minmax(0,1.35fr) minmax(335px,1fr)}.palette{gap:6px}.gate{min-width:36px}.panel{padding:18px}.board{margin:0 -18px;padding-inline:18px}.bar{gap:8px}.brand{font-size:20px}}
+@media(max-width:905px){.bar{flex-wrap:wrap;padding-top:12px}.nav{order:3;width:100%;overflow:auto;height:46px;justify-content:space-between}.nav button{height:45px}.grid{grid-template-columns:1fr}.intro{align-items:start;flex-wrap:wrap;margin:19px 0}.universe svg{max-height:380px}.caption{min-height:auto}.intro p{font-size:14px}.panel{border-radius:13px}main,.bar{width:93%}.titleBtn,h1{font-size:26px}.foot{flex-wrap:wrap}.space{order:2}.universe{min-height:260px}}
+@media(max-width:540px){.actions{gap:6px;flex-wrap:wrap}.actions button{font-size:13px;padding:9px;gap:5px;min-height:39px}.actions button svg{width:16px}.status{font-size:12px;padding:7px 10px}.brand{font-size:19px}.mark{width:31px}.panel{padding:15px}.board{margin:0 -15px;padding-inline:12px}.rail{grid-template-columns:65px 1fr 34px}.wire{gap:13px;padding:0 10px}.slot,.slot button{width:36px;height:36px;min-height:36px}.palette{margin:12px 0}.gate{min-height:35px;min-width:32px;font-size:14px}.line{gap:6px}.coords span{font-size:14px}.row,.spread{gap:8px}.tools{gap:0}.tools button.flat{padding:6px}.barrow{grid-template-columns:42px 1fr 65px;gap:7px}.range{gap:8px}.range button{font-size:12px;padding:7px}.switch button{font-size:12px;padding:5px 7px}h2{font-size:16px}.measure .spread,.panel>.spread{flex-wrap:wrap}dialog{padding:18px}.chart{min-height:150px}.foot{gap:12px}.space .caption{min-height:0}.legend{flex-wrap:wrap}.nav button{font-size:13px}.strip{min-width:645px}}
+@media(max-width:905px){.nav{overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{height:42px}.nav button.on:after{bottom:0}}@media(max-width:540px){.nav{height:auto;display:flex;flex-wrap:wrap;justify-content:center;padding:2px 0 6px}.nav button{height:34px;min-height:34px;padding:0 10px}.palette{display:grid;grid-template-columns:repeat(5,1fr)}.range{gap:6px}.range input[type=number]{width:65px}.wire{padding:0 7px}.item{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.trState .trBtn svg{width:48px;height:48px}#src{display:block;background:#112141;color:#c8f2fb;caret-color:white;font:15px/1.58 Consolas,monospace;padding:16px;resize:vertical;width:100%;height:310px;border:0;border-radius:10px;tab-size:2}.traceGrid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(355px,1fr);gap:20px}.trRow{display:grid;min-width:max-content;align-items:stretch}.trLab{position:sticky;left:0;background:white;z-index:4;display:grid;align-items:center;font:15px var(--mono);color:#40516d}.trState .trLab{font:19px Cambria,serif}.trBtn{position:relative;min-height:0;height:56px;padding:0;border:0;border-radius:0;background:none;font:14px var(--mono)}.trBtn.now{background:#eae7ff}.trBtn.picked{outline:2px solid var(--vio);outline-offset:-3px;border-radius:8px}.ticks .trBtn{height:31px;border-radius:7px 7px 0 0;color:var(--mut)}.ticks .now{background:var(--vio);color:white}.trackQ .trBtn{height:50px}.trackQ .trBtn:before{content:'';height:1.5px;background:#8998b4;position:absolute;inset:50% 0 auto}.trGate{position:relative;border-radius:6px;background:#e3dcff;color:#5026ba;display:grid;place-items:center;min-width:34px;height:33px;font:bold 15px var(--mono);border:1px solid #bdaef8}.trGate.initial{border:0;background:white;color:var(--ink);font:19px Cambria,serif}.trGate.rot{color:#194c94;background:#d9edff;border-color:#9cc4f1}.trGate.phase{background:#ffe6cc;border-color:#facca5;color:#9c3720}.trGate.cx{border-radius:50%;color:#10614d;background:#d3f9ec;border:1px solid #68bda7;font-size:24px}.trCtl{width:12px;height:12px;border-radius:50%;background:#117660;position:relative}.trCouple{position:absolute;width:2px;background:#117660}.divider{height:1px;background:var(--line)}#timeline{max-height:535px;margin:16px 0;position:relative}.ticks{position:sticky;top:0;background:#fff;z-index:5}.transport{margin-top:12px}.transport input{min-width:50px;cursor:pointer}.tracePanel .legend{gap:16px}.tracePanel .legend>span{font-size:13px}.compact .universe{min-height:216px}.compact .universe svg{max-height:296px}.compact .coords{padding:13px 0}.compact .coords span{font-size:15px}.compact .caption{min-height:60px;padding-top:12px}.details{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:13px}.details>div>div{margin-top:6px;line-height:22px}.corr{margin:15px 0}.corr .grow{position:relative;background:#edf0fa;height:12px;border-radius:4px}.corr .grow:before{position:absolute;left:50%;height:20px;top:-4px;width:1px;background:#71809f;content:''}.corr i{position:absolute;height:100%;border-radius:3px}.traceGrid .panel{padding:19px 22px}.trBtn:hover{background:#f0ecff}.trBtn:focus-visible{outline-offset:-3px}
+@media(max-width:1150px){.nav button{padding:0 7px;font-size:13px}.bar{gap:8px}.traceGrid{grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr)}.traceGrid .panel{padding:16px}.intro{flex-wrap:wrap}}
+@media(max-width:905px){.traceGrid{grid-template-columns:1fr}.traceGrid .panel{padding:16px}}
+@media(max-width:540px){.nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav button{padding:0 4px}.traceGrid .panel{padding:13px}.tracePanel .legend{gap:8px}.transport{gap:4px}.details{display:grid;grid-template-columns:auto 1fr}.traceGrid .small{font-size:12px}.compact .coords span{font-size:13px}.trBtn{height:48px}.trBtn svg{width:42px;height:42px}.traceGrid h2{font-size:16px;overflow-wrap:anywhere}.intro .actions{flex-wrap:wrap}}.pinnedWires{position:sticky;top:31px;z-index:5;background:white;min-width:max-content}.ticks{z-index:6}.trRow{width:100%}.traceGrid .compact .coords span{white-space:nowrap}
+@media(max-width:540px){.trState .trBtn svg{width:40px;height:40px}.trRow .trBtn{min-width:0}.trackQ .trBtn{height:39px}.trGate{min-width:28px;height:28px}.trLab{font-size:13px}.trState .trLab{font-size:16px}.trRow{min-width:100%}.pinnedWires{min-width:100%}.compact .coords span{font-size:12px}}
+.trRow,.pinnedWires{min-width:max(100%,var(--wires))}/* Common controls. Native picker behavior, typeahead and keyboard support are retained. */
+:root{--focus:#6246df;--option:#edeaff;--popink:#202944;--popline:#dce1ef}
+button:not(.trBtn,.switch button,.gate,.nav button,.control,.titleBtn),select,input[type=number],input[type=search],input[type=text],#permutation{border-radius:10px}
+button,select{transition:background .16s,border-color .16s,color .16s}
+select{font-weight:550;max-width:100%;border:1px solid #d6dcec;background-color:#fff;color:#233050;cursor:pointer;min-height:35px}
+select:hover{border-color:#a299e9;background-color:#f7f6ff}
+select:focus-visible,button:focus-visible{outline:3px solid #a59bfc;outline-offset:2px}
+select:disabled{opacity:.6;cursor:default}
+@supports (appearance:base-select){
+select,select::picker(select){appearance:base-select}
+select,.form select,.rail select,.space select,select.small,select.tool{display:inline-flex;gap:9px;align-items:center;justify-content:space-between;align-self:center;padding:7px 11px;border-radius:10px;text-align:left;line-height:1.35}
+select::picker-icon{content:"";width:7px;height:7px;flex:none;margin:0 2px 3px 3px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .16s;opacity:.8}
+select:open::picker-icon{transform:translateY(3px) rotate(225deg)}
+select:open{border-color:#7562dc;outline:3px solid #6751db1c}
+select::picker(select){border:1px solid var(--popline);border-radius:14px;padding:5px;background:#fff;color:var(--popink);min-width:anchor-size(width);max-height:min(340px,60vh);margin-block:5px;box-shadow:0 12px 34px #12203921;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9c5e6 transparent}
+select option{background:white;border-radius:9px;font:500 14px/1.4 "Segoe UI",system-ui,sans-serif;display:flex;align-items:center;gap:12px;cursor:pointer;padding:9px 12px;min-height:36px;color:#253250}
+select option:checked{background:var(--option);color:#4a31bc;font-weight:600}
+select option::checkmark{order:1;margin-inline-start:auto;content:"";width:6px;height:11px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.7px 1.7px 0;margin-right:4px}
+select option:hover,select option:focus-visible{background:#f1f3fa;outline:none;color:#32247f}
+select option:disabled{opacity:.55;cursor:default}
+select option[hidden]{display:none}
+.rail select::picker(select),.space select::picker(select){background:#172747;border-color:#3a4a71;color:#f4f7ff;color-scheme:dark}
+.rail select option,.space select option{background:#172747;color:#e6efff}
+.rail select option:checked,.space select option:checked{background:#373969;color:#edeaff}
+.rail select option:hover,.space select option:hover,.rail select option:focus-visible,.space select option:focus-visible{background:#31456a;color:white}
+}
+@media(prefers-reduced-motion:reduce){select,select::picker-icon,button{transition:none}}
+
+.bar .nav button{border-radius:10px}.nav button.on:after{border-radius:6px}.nav button.on{background:#eeecff}.nav button.on:after{display:none}.bar .nav{align-self:center}.bar .nav button{height:37px}.bar .nav{min-height:40px}.bar .nav button:hover{background:#f2efff}.bar .nav button{padding-inline:9px}.switch{border-radius:11px}.switch button{border-radius:8px}.panel{border-radius:16px}@media(max-width:540px){.bar .nav button{padding-inline:4px}.bar .nav{height:auto}.bar .nav button:first-child{grid-column:span 3}}</style></head><body>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" class="mark" fill="none" stroke="#5a43db" stroke-width="3.4"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(43 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-43 20 20)"/><circle cx="20" cy="20" r="3.6" fill="#5a43db" stroke="white" stroke-width="1.2"/></svg>Qubit Lab</div>
+<nav class="nav" id="nav"></nav><button class="status" onclick="browserTools()" id="status"></button></div></header>
+<main id="app"></main><dialog id="modal"><div class="spread"><h2 id="mt"></h2><button class="flat" id="close" aria-label="Close" onclick="el('modal').close()"></button></div><div id="mb" class="body"></div></dialog>
+<div id="toast" role="status"></div>
+<script id="engine">// q0 is the most significant bit. Amplitudes use separate real and imaginary arrays.
+function evolve(c) {
+ var n=c.n,N=1<<n,r=[],i=[],p=[],k,j,b,u,v,a,t,g,m,h=Math.SQRT1_2;
+ for(k=0;k<N;k++){r[k]=k===0?1:0;i[k]=0}
+ for(t=0;t<c.g.length;t++){
+  g=c.g[t];m=1<<(n-1-g[1]);a=g[2]*Math.PI/360;
+  var cs=Math.cos(a),sn=Math.sin(a);
+  for(k=0;k<N;k++)if(!(k&m)){
+   j=k|m; var x=r[k],y=i[k],z=r[j],w=i[j];
+   switch(g[0]){
+   case "H":r[k]=(x+z)*h;i[k]=(y+w)*h;r[j]=(x-z)*h;i[j]=(y-w)*h;break;
+   case "CX":if(!(k&(1<<(n-1-g[2]))))break;
+   case "X":r[k]=z;i[k]=w;r[j]=x;i[j]=y;break;
+   case "Y":r[k]=w;i[k]=-z;r[j]=-y;i[j]=x;break;
+   case "Z":r[j]=-z;i[j]=-w;break;
+   case "S":r[j]=-w;i[j]=z;break;
+   case "T":r[j]=(z-w)*h;i[j]=(z+w)*h;break;
+   case "Ry":r[k]=cs*x-sn*z;i[k]=cs*y-sn*w;r[j]=sn*x+cs*z;i[j]=sn*y+cs*w;break;
+   case "Rx":r[k]=cs*x+sn*w;i[k]=cs*y-sn*z;r[j]=cs*z+sn*y;i[j]=cs*w-sn*x;break;
+   case "Rz":r[k]=cs*x+sn*y;i[k]=cs*y-sn*x;r[j]=cs*z-sn*w;i[j]=cs*w+sn*z;break;
+   }
+  }
+ }
+ for(k=0;k<N;k++)p[k]=r[k]*r[k]+i[k]*i[k];
+ var xyz=[];
+ for(b=0;b<n;b++){
+  m=1<<(n-1-b);var X=0,Y=0,Z=0;
+  for(k=0;k<N;k++)if(!(k&m)){j=k|m;X+=2*(r[k]*r[j]+i[k]*i[j]);Y+=2*(r[k]*i[j]-i[k]*r[j]);Z+=p[k]-p[j]}
+  xyz.push([X,Y,Z]);
+ }
+ return {p:p,r:r,i:i,xyz:xyz}
+}
+function sample(p,count,seed){
+ var out=[],s=seed,k,j;
+ for(k=0;k<p.length;k++)out.push(0);
+ for(j=0;j<count;j++){
+  s=s*16807%2147483647;
+  var u=s/2147483647;
+  for(k=0;k<p.length-1;k++){u-=p[k];if(u<0)break}
+  out[k]++;
+ }
+ return out
+}
+function replay(job){
+ var c=JSON.parse(JSON.stringify(job.c)),rows=[],step=job.step,at=job.at;
+ for(var a=0;a<=(at<0?0:360);a+=step){
+  if(at>=0)c.g[at][2]=a;
+  var s=evolve(c),seed=job.seed+a*7919;
+  rows.push({angle:at<0?null:a,p:s.p,counts:sample(s.p,job.shots,seed)});
+ }
+ return rows
+}
+</script>
+<script>
+
+const el=id=>document.getElementById(id),app=el('app'),copy=x=>JSON.parse(JSON.stringify(x)),names=['Circuit lab','Challenges','Chip design','Quantum keys','Library','Visualizer'];
+const glyphs={down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',plus:'M12 5v14M5 12h14',close:'M6 6l12 12M18 6L6 18',run:'M6 4l13 8-13 8z',book:'M4 4h16v16H4zM8 4v16M12 9h5M12 13h4',undo:'M4 10l5-5M4 10l5 5M4 10h10a6 6 0 0 1 6 6v2',reset:'M4 11a8 8 0 1 1 2 7M4 5v6h6',del:'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7M14 10v7',info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 11v5M12 7.5v.3',meter:'M3 16a9 9 0 0 1 18 0M11 16l6-11M9 17h4',wave:'M2 13c4-17 6-9 10 0s7 7 10-2',expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',save:'M5 4h14v17l-7-5-7 5z',link:'M14 4h6v6M20 4L10 14M10 5H4v15h15v-6',check:'M4 12l5 5L20 6',left:'M15 6l-6 6 6 6'};
+const icon=n=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${glyphs[n]}"/></svg>`;
+const btn=(a,t,i,cl='flat')=>`<button class="${cl}" onclick="${a}" title="${t}" aria-label="${t}">${icon(i)}</button>`;
+el('close').innerHTML=icon('close');function modal(t,b){el('mt').textContent=t;el('mb').innerHTML=b;if(!el('modal').open)el('modal').showModal()}
+let timer;function toast(t){clearTimeout(timer);el('toast').textContent=t;timer=setTimeout(()=>el('toast').textContent='',3400)}
+const opts=(a,sel)=>a.map((v,i)=>`<option value="${i}" ${sel===i?'selected':''}>${v}</option>`).join('');
+const intro=(t,d,actions='')=>`<div class="spread intro"><div><h1>${t}</h1><p>${d}</p></div><div class="actions">${actions}</div></div>`;
+const presets=[
+ ['Qubit rotation','Change the angle and watch the state move around the Bloch sphere.',1,[['Ry',0,60],['Rz',0,45]]],
+ ['Superposition','One Hadamard gate gives both outcomes the same probability.',1,[['H',0,0]]],
+ ['Phase interference','Sweep the middle angle. The final H converts phase into a change in odds.',1,[['H',0,0],['Rz',0,90],['H',0,0]]],
+ ['Bell pair','Each qubit looks random on its own. Measure both and their bits always agree.',2,[['H',0,0],['CX',1,0]]],
+ ['Three-qubit GHZ','Compare the cost of connecting q0 to both other qubits on different chips.',3,[['H',0,0],['CX',1,0],['CX',2,0]]],
+ ['Blank circuit','Choose a gate to begin. Each wire starts in state |0⟩.',1,[]],['Phase and correlation','Switch to Visualizer to trace the amplitudes after each operation.',2,[['H',0,0],['Ry',1,60],['CX',1,0],['Rz',0,90]]]
+];
+const gates={H:['Hadamard','Mixes the two amplitudes. Two H gates in a row cancel.'],X:['Bit flip','Swaps the |0⟩ and |1⟩ amplitudes.'],Y:['Pauli Y','Swaps the amplitudes and gives them opposite phase shifts.'],Z:['Phase flip','Changes the sign of the |1⟩ amplitude.'],S:['Quarter phase','Advances the phase of |1⟩ by 90°.'],T:['Eighth phase','Advances the phase of |1⟩ by 45°.'],Rx:['X rotation','Tilts the state around X. From |0⟩, a 180° turn gives |1⟩ up to phase.'],Ry:['Y rotation','From |0⟩, a 90° turn gives equal odds. Try 180° to flip the bit.'],Rz:['Z rotation','Changes the relative phase. Add H afterward to see it affect the odds.'],CX:['Controlled X','Flips the target in the branches where the control bit is 1.']};
+const token='LOCAL_TOKEN_HERE';let version='',ready=false;
+function updateStatus(){el('status').innerHTML=`<i class="dot ${ready?'ok':''}"></i>Blood Browser ${icon('down')}`}
+async function api(path,j={}){
+ const r=await fetch('/'+path,{method:'POST',headers:{'X-Lab':token},body:JSON.stringify(j),signal:AbortSignal.timeout(24000)}),data=await r.json();
+ if(!r.ok)throw Error(data.error||'Restart the local lab and retry.');return data
+}
+function boot(){updateStatus();if(token.length===48)api('status').then(x=>{version=x;ready=true;updateStatus()}).catch(()=>{})}
+function browserTools(){modal('Blood Browser',`<p>${ready?'Connected to '+version+'. The browser runs your simulator in a separate process.':'Local simulation is available. For Blood Browser, double-click Start Lab.cmd in the project folder and use the window it opens.'}</p>
+<div class="list">${[['Experiment replay','Recompute exact odds and repeat a seeded run.','sweep()'],['Learning resources','Collect current module links from IBM Quantum Learning.','nav(4)'],['Simulator checks','Test eight circuits against known outcomes.','checks()']].map(([t,d,a])=>`<button class="item" onclick="el('modal').close();${a}"><span>${t}<small>${d}</small></span>${icon('right')}</button>`).join('')}</div>`)}
+async function checks(){
+ if(!ready)return modal('Simulator checks','Launch Start Lab.cmd with Blood Browser available to run the checks.');
+ modal('Simulator checks','Running eight circuits in Blood Browser…');let container=el('mb');container.innerHTML='<div id="checks"></div>Running eight circuits in Blood Browser…';let marker=el('checks');
+ try{let r=await api('checks');if(marker.isConnected)container.innerHTML=`<p>${r.filter(Boolean).length} of 8 passed in Blood Browser.</p>`+r.map((v,i)=>`<div class="spread item">${['Hadamard','Phase interference','Bell pair','GHZ state','Y rotation','X rotation','Z rotation','Reverse control'][i]} <strong>${v?'Pass':'Fail'}</strong></div>`).join('')}catch(e){if(marker.isConnected)container.textContent=e.message}
+}
+let page=0,pi=0,c,active=0,focusQ=0,undo=[],modified=false,shots=1024,results=null,view=0,task=-1,az=-.38,drag=null,logs=[],memory=true;
+try{logs=JSON.parse(localStorage.getItem('qubitLab2')||'[]')}catch{memory=false}
+const bits=(k,n=c.n)=>k.toString(2).padStart(n,'0'),pct=x=>+(100*x).toFixed(2)+'%',f=x=>(Math.abs(x)<.0005?0:x).toFixed(3),qubits=()=>Array.from({length:c.n},(_,i)=>'q'+i);
+function nav(i){clearInterval(playTimer);playTimer=null;el('modal').close();page=i;el('nav').innerHTML='<button onclick="location.href=&quot;Workbench.html&quot;">Compiler</button>'+[5,0,2,3,1,4].map(k=>`<button class="${k===i?'on':''}" onclick="nav(${k})">${names[k]}</button>`).join('');[lab,challenges,chip,keys,library,trace][i]()}
+function loadPreset(i){pi=i;modified=false;task=-1;c={n:presets[i][2],g:copy(presets[i][3])};focusQ=0;active=i===2?1:c.g.length-1;if(!i)active=0;results=null;view=0;undo=[];nav(0)}
+function choose(){modal('Choose a circuit',`<p>Opening a preset replaces your current circuit. Save a run in the notebook to revisit it.</p><div class="list">`+presets.map(([t,d,n],i)=>`<button class="item" onclick="loadPreset(${i})"><span>${t}<small>${d}</small></span><small>${n}Q</small>${icon('right')}</button>`).join('')+'</div>')}
+const cls=g=>g[0]==='R'?'rot':g==='CX'?'cx':['S','T','Z'].includes(g)?'phase':'';
+function remember(){undo.push(copy({c,active,focusQ,modified}));if(undo.length>50)undo.shift();modified=true;results=null;view=0}
+function back(){if(undo.length){({c,active,focusQ,modified}=undo.pop());results=null;view=0;lab()}}
+function add(g,q=focusQ,ctrl){if(c.g.length>=24)return toast('This lab fits 24 gates. Remove one to add another.');
+ remember();if(g==='CX'&&c.n<2){c.n=2;q=1;ctrl=0}c.g.push([g,q,g==='CX'?(ctrl??(q+1)%c.n):g.startsWith('R')?90:0]);active=c.g.length-1;focusQ=q;lab();let b=el('board');b.scrollLeft=b.scrollWidth}
+function setQ(n){if(c.g.some(([g,q,r])=>q>=n||g==='CX'&&r>=n)){lab();return toast('Remove the gates on those wires first.')}remember();c.n=n;focusQ=Math.min(n-1,focusQ);lab()}
+function selectGate(i){active=i;focusQ=c.g[i][1];lab()}
+function removeGate(){remember();c.g.splice(active,1);active=Math.min(c.g.length-1,active);lab()}
+function moveGate(d){remember();let j=active+d;[c.g[active],c.g[j]]=[c.g[j],c.g[active]];active=j;lab()}
+function angle(a){a=Math.min(360,Math.max(-360,+a||0));c.g[active][2]=a;el('slider').value=a;el('angle').value=a;results=null;view=0;modified=true;visuals();el('undo').disabled=false}
+function target(q,control){let g=c.g[active];remember();if(g[0]==='CX'&&g[control?1:2]===q)g[control?1:2]=g[control?2:1];g[control?2:1]=q;focusQ=g[1];lab()}
+function board(){return qubits().map((v,q)=>`<div class="rail"><div class="line"><button class="labelQ" style="${focusQ===q?'color:#5741d9;border-color:#a299ed':''}" onclick="focusQ=${q};lab()" title="Add new gates to ${v}">${v}</button><span class="ket">|0⟩</span></div><div class="wire">${c.g.map(([g,t,a],i)=>`<div class="slot">${g==='CX'&&q===Math.min(t,a)?`<i class="connector" style="height:${69*Math.abs(t-a)}px"></i>`:''}${q===t||g==='CX'&&a===q?`<button class="gate ${cls(g)} ${i===active?'sel':''} ${q!==t?'control':''}" onclick="selectGate(${i})" title="${g} ${g[0]==='R'?a+'°':''} on q${t}" aria-label="Gate ${i+1} ${g} on q${t}">${q!==t?'':g==='CX'?'⊕':g}</button>`:''}</div>`).join('')}<div class="slot">${btn('picker('+q+')','Append a gate on '+v,'plus','add')}</div></div><div class="readout" title="Measure in the Z basis">${icon('meter')}</div></div>`).join('')}
+const palette=q=>Object.keys(gates).map(g=>`<button class="gate ${cls(g)}" title="${gates[g][0]} · ${gates[g][1]}" onclick="el('modal').close();add('${g}',${q})">${g}</button>`).join('');
+function picker(q){modal('Add a gate on q'+q,`<div class="palette">${palette(q)}</div>`+Object.entries(gates).map(([g,[t,d]])=>`<button class="item row" style="width:100%" onclick="el('modal').close();add('${g}',${q})"><span>${g} · ${t}<small>${d}</small></span>${icon('plus')}</button>`).join(''))}
+function editor(){
+ if(active<0)return '<p>Choose a gate above to start. Click a wire label to choose where the next gate goes.</p>';
+ let [g,q,a]=c.g[active],rot=g[0]==='R';
+ return `<div class="spread wrap"><h3>${g} · ${gates[g][0]}</h3><div class="tools">${c.n>1?`${g==='CX'?`<select class="small" aria-label="Control" onchange="target(+this.value,true)">${opts(qubits(),a)}</select> → `:''}<select class="small" aria-label="Target" onchange="target(+this.value,false)">${opts(qubits(),q)}</select>`:''}${active>0?btn('moveGate(-1)','Move earlier','left'):''}${active<c.g.length-1?btn('moveGate(1)','Move later','right'):''}${btn('removeGate()','Delete selected gate','del')}</div></div>
+ ${rot?`<div class="range"><span>−360°</span><input id="slider" aria-label="Rotation angle" type="range" min="-360" max="360" step="any" value="${a}" onpointerdown="remember();el('undo').disabled=false" onkeydown="if(!event.repeat)remember()" oninput="angle(this.value)"><span>360°</span><input id="angle" aria-label="Angle in degrees" type="number" min="-360" max="360" step="any" value="${a}" onchange="remember();angle(this.value)">°</div>`:''}<p>${gates[g][1]}</p>`
+}
+function lab(){
+ const sc=el('board')?.scrollLeft||0;
+ app.innerHTML=intro(`<button class="titleBtn" onclick="choose()">${modified?'Custom circuit':presets[pi][0]}${icon('down')}</button>`,modified?'Select a gate to edit it, or choose a new gate to append it to q'+focusQ+'.':presets[pi][1],`<button onclick="notebook()">${icon('book')} Notebook</button><button onclick="sweep()">${icon('wave')} Sweep</button><button class="primary" onclick="runShots()">${icon('run')} Run shots</button>`)+
+ (task<0?'':`<div class="notice spread wrap"><div><strong>${tasks[task][0]}</strong><p>${tasks[task][1]}</p></div><div class="row"><button onclick="checkGoal()">Check solution</button>${btn('task=-1;lab()','Leave challenge','close')}</div></div>`)+
+ `<div class="grid"><div class="stack"><section class="panel"><div class="spread"><h2>Circuit</h2><div class="tools"><select class="small" aria-label="Number of qubits" onchange="setQ(+this.value+1)">${opts(['1 qubit','2 qubits','3 qubits','4 qubits','5 qubits'],c.n-1)}</select><button id="undo" class="flat" title="Undo" aria-label="Undo" onclick="back()" ${undo.length?'':'disabled'}>${icon('undo')}</button>${btn('resetLab()','Reset circuit','reset')}</div></div><div class="palette">${palette(focusQ)}</div><div class="board" id="board">${board()}</div><div class="editor">${editor()}</div></section><section class="panel measure" id="measure"></section></div>
+ <section class="panel space"><div class="spread"><h2>Bloch sphere</h2><div class="tools"><select aria-label="Displayed qubit" class="small" onchange="focusQ=+this.value;lab()">${opts(qubits(),focusQ)}</select>${btn('sphereInfo()','How to read this sphere','info')}</div></div><div class="universe" id="orb"></div><div id="coords" class="coords"></div><div class="caption" id="caption"></div></section></div>
+ <div class="spread foot"><span>Ideal statevector simulator · q0 is the rightmost bit</span><div class="row"><button class="flat" onclick="stateTable()">View amplitudes ${icon('right')}</button><button class="flat" onclick="nav(2)">Inspect chip ${icon('right')}</button></div></div>`;
+ el('board').scrollLeft=sc;visuals()
+}
+function resetLab(){if(task>=0)startTask(task);else loadPreset(pi)}
+function visuals(){let s=evolve(c);measure(s);draw(s.xyz[focusQ])}
+function measure(s=evolve(c)){
+ const counts=view&&results,arr=counts?results.counts:s.p;
+ el('measure').innerHTML=`<div class="spread"><h2>Measurement</h2><div class="switch"><button class="${!counts?'on':''}" onclick="view=0;measure()">Probability</button><button class="${counts?'on':''}" onclick="if(!results)runShots();else{view=1;measure()}">Shots</button></div></div><div class="bars">${arr.map((v,k)=>`<div class="barrow"><span class="ket">|${labelBits(k)}⟩</span><div class="track"><div class="fill" style="width:${pct(counts?v/results.shots:v)}"></div></div><span class="mono">${counts?v:pct(v)}</span></div>`).join('')}</div>
+ <div class="legend spread"><span>${counts?'Observed counts · seed '+results.seed:'Exact odds in the Z basis'}</span><select class="small" aria-label="Shots per run" onchange="shots=+this.value;results=null;view=0;measure()">${[64,256,1024,4096].map(n=>`<option value="${n}" ${n===shots?'selected':''}>${n.toLocaleString('en-US')} shots</option>`).join('')}</select></div>`
+}
+
+function draw(v){
+ const [x,y,z]=v,R=136,cos=Math.cos,sin=Math.sin,L=Math.hypot(...v),mix=L<.999999;
+ const project=([a,b,d])=>[210+R*(cos(az)*a-sin(az)*b),182+R*(.335*(sin(az)*a+cos(az)*b)-.9422*d)];
+ const pt=p=>project(p).map(t=>t.toFixed(2)).join(',');
+ const curve=(fn,col,width=1,extra='')=>`<polyline fill="none" stroke="${col}" stroke-width="${width}" ${extra} points="${Array.from({length:101},(_,j)=>pt(fn(j*Math.PI/50))).join(' ')}"/>`;
+ let grid='',axis='';
+ for(let i=-5;i<=5;i++){let k=i*Math.PI/12;grid+=curve(t=>[cos(k)*cos(t),cos(k)*sin(t),sin(k)],i?'#87b3ff40':'#aed9ffb0',i?.7:1.3)}
+ for(let j=0;j<12;j++){let k=j*Math.PI/12;grid+=curve(t=>[cos(k)*cos(t),sin(k)*cos(t),sin(t)],'#94caff3d',.75)}
+ const line=(a,b,s,w=1,d='')=>`<polyline points="${pt(a)} ${pt(b)}" stroke="${s}" stroke-width="${w}" stroke-dasharray="${d}" fill="none" stroke-linecap="round"/>`;
+ [[1,0,0],[0,1,0],[0,0,1]].forEach((a,j)=>{let k=f=>a.map(t=>t*f);axis+=line(k(-1.12),[0,0,0],'#adcaff85',1,'4 5')+line([0,0,0],k(1.16),'#cbdfffbb',1.1);let [u,w]=project(k(1.28));axis+=`<text x="${u}" y="${w+5}" fill="${['#85e6fa','#c0b0ff','#fff'][j]}" font-size="16" text-anchor="middle">${['X','Y','|0⟩'][j]}</text>`});
+ const [u,w]=project(v),dots=Array.from({length:128},(_,j)=>`<circle cx="${j*71%420}" cy="${j*j*17%362}" r="${j%4?.6:1}" opacity="${j%3?.24:.55}" fill="white"/>`).join('');
+ const [cx,cy]=project([0,0,0]);
+ el('orb').innerHTML=`<svg viewBox="0 0 420 364" role="img" aria-label="Bloch vector for q${focusQ}. Drag horizontally to orbit." onpointerdown="drag=[event.clientX,az];el('orb').setPointerCapture(event.pointerId)">
+ <defs><radialGradient id="globe" cx=".32" cy=".27" r=".78"><stop stop-color="#6798ff" stop-opacity=".35"/><stop offset=".73" stop-color="#436adc" stop-opacity=".08"/><stop offset="1" stop-color="#90baff" stop-opacity=".25"/></radialGradient><radialGradient id="shine"><stop stop-color="#65f9ff" stop-opacity=".8"/><stop offset="1" stop-color="#29d5fa" stop-opacity="0"/></radialGradient></defs>
+ ${dots}<circle cx="210" cy="182" r="136" fill="url(#globe)" stroke="#92bbff" stroke-width="1.6"/>${grid}${axis}
+ <text x="210" y="355" fill="white" text-anchor="middle" font-size="16">|1⟩</text>
+ ${line([0,0,z],v,'#67f3eb',1.4,'4 5')+line(v,[x,y,0],'#67f3eb',1.4,'4 5')+line([0,0,0],[x,y,0],'#67f3eb',1.4,'4 5')}
+ <circle cx="210" cy="182" r="4" fill="white"/>${line([0,0,0],v,'#6af9ee',3.8)}
+ <circle cx="${u}" cy="${w}" r="25" fill="url(#shine)"/><circle cx="${u}" cy="${w}" r="7.5" fill="#5dffeb" stroke="#e5fffc" stroke-width="2"/>
+ </svg>`;
+ el('coords').innerHTML=v.map((a,k)=>`<span><b class="${['x','y','z'][k]}">${'XYZ'[k]}</b> ${f(a)}</span>`).join('');
+ el('caption').innerHTML=`<strong>${mix?'Entangled qubit':Math.abs(z)>1-1e-12?'Definite Z outcome':'Superposition'} · q${focusQ}</strong><p>${mix?'The shorter vector shows a mixed local state. Read the joint bars to see correlations.':'Measuring this qubit gives 0 with '+pct((1+z)/2)+' probability and 1 with '+pct((1-z)/2)+' probability. Drag to rotate the view.'}</p>`
+}
+window.addEventListener('pointermove',e=>{if(drag&&el('orb')){az=drag[1]+(e.clientX-drag[0])/135;if(page===5)frameDetails();else draw(evolve(c).xyz[focusQ])}});
+for(const a of ['pointerup','pointercancel','blur'])window.addEventListener(a,()=>drag=null);
+function sphereInfo(){modal('Read the Bloch sphere','<p>The bright dot is the selected qubit. North means |0⟩, south means |1⟩. The equator gives equal odds in the Z basis.</p><p>X and Y capture phase information. Try changing Rz while watching the bars. Then add H to turn phase into a change in probability.</p><p>A dot inside the sphere represents a mixed state. In this ideal pure circuit that means the selected qubit is entangled with the others. Drag horizontally to change your viewing angle.</p>')}
+function stateTable(){let s=evolve(c);modal('State amplitudes','<p>Square the magnitude of each complex amplitude to get its probability. The disk hand shows phase, measured counterclockwise from the right.</p>'+s.p.map((p,k)=>`<div class="spread item"><span class="ket">|${labelBits(k)}⟩</span><span class="mono">${f(s.r[k])} ${s.i[k]<-0.0005?'−':'+'} ${f(Math.abs(s.i[k]))}i</span><svg width="34" height="34"><circle cx="17" cy="17" r="15" fill="#eeebff"/>${p>1e-12?`<path d="M17 17l${14*s.r[k]/Math.sqrt(p)} ${-14*s.i[k]/Math.sqrt(p)}" stroke="#573cea" stroke-width="3"/>`:''}</svg>${pct(p)}</div>`).join(''))}
+const seed=()=>Math.floor(Math.random()*999999999)+1;
+function save(j,r,engine){
+ let entry={j,r,engine,time:new Date().toLocaleTimeString()};
+ logs.unshift(entry);logs=logs.slice(0,16);persist()
+}
+function persist(){try{localStorage.setItem('qubitLab2',JSON.stringify(logs))}catch{memory=false}}
+function runShots(){
+ const j={c:copy(c),at:-1,shots,step:30,seed:seed()},r=replay(j);
+ results={...j,counts:r[0].counts};view=1;measure();save(j,r,'Local');toast('Run added to your notebook.')
+}
+let latest;
+function notebook(){
+ modal('Notebook',`${logs.length>1?'<button class="primary" onclick="compareRuns()">Compare runs</button>':''}<p>Last 16 runs ${memory?'on this browser origin':'in this tab'}. Export a CSV for a lasting copy.</p>`+(logs.length?logs.map(({j,engine,time},i)=>`<div class="item spread wrap"><div><b>${j.c.g.map(g=>g[0]).join(' · ')||'Blank'} ${j.at>=0?'sweep':''}</b><small>${time} · ${engine} · ${j.shots} shots · seed ${j.seed}</small></div><div class="row"><button class="small" onclick="restore(${i})">Load</button><button class="small" onclick="report(logs[${i}])">Results</button></div></div>`).join(''):'<p>Run shots or a sweep to save your first experiment.</p>')+`<p><button onclick="sweep()">New experiment</button></p>`)
+}
+function compareRuns(a=0,b=1,k=0){
+ let A=logs[a],B=logs[b],n=A.j.c.n;
+ const label=x=>x.j.c.g.map(([g,q,t],i)=>g+q+(g[0]==='R'?(i===x.j.at?'(sweep)':'('+t+'°)'):g==='CX'?'←'+t:'')).join(' · ')||'Blank';
+ const row=(x,i,fn)=>`<label class="item spread wrap"><b>${x}</b><select style="max-width:88%" onchange="${fn}">${opts(logs.map((l,i)=>(i+1)+' · '+label(l)+' · '+l.j.shots+' shots'),i)}</select></label>`;
+ let content='';
+ if(n!==B.j.c.n)content='<p>Choose two runs with the same number of qubits.</p>';
+ else{
+ const one=A.j.at<0&&B.j.at<0;
+ const dots=(x,alpha)=>`<div class="track" style="height:10px"><div class="fill" style="background:${alpha?'#5741d9':'#15889b'};width:${pct(x)}"></div></div>`;
+ let pairs=one?A.r[0].p.map((_,i)=>[A.r[0],B.r[0],i]):(A.j.at<0?B:A).r.map(t=>[A.r.find(v=>v.angle===t.angle||v.angle===null),B.r.find(v=>v.angle===t.angle||v.angle===null),k]).filter(v=>v[0]&&v[1]);
+ content=(one?'':`<label class="spread">Outcome <select onchange="compareRuns(${a},${b},+this.value)">${opts(A.r[0].p.map((_,i)=>'|'+labelBits(i,n)+'⟩'),k)}</select></label>`)+`<p>Circuit lab order (q0 on the right). Observed fractions for <b style="color:#5741d9">A</b> and <b style="color:#077183">B</b>. ${one?'':'Only shared angles are shown. A single run stays fixed.'}</p>`+pairs.map(([x,y,i])=>{
+  let u=x.counts[i]/A.j.shots,v=y.counts[i]/B.j.shots;
+  return `<div class="item row"><b style="width:52px">${one?'|'+labelBits(i,n)+'⟩':(x.angle??y.angle)+'°'}</b><div class="grow">${dots(u,true)}<div style="height:6px"></div>${dots(v,false)}</div><div style="width:80px;text-align:right" class="mono">${pct(u)}<br>${pct(v)}</div></div>`
+ }).join('')
+ }
+ modal('Compare experiments',row('A',a,'compareRuns(+this.value,'+b+')')+row('B',b,'compareRuns('+a+',+this.value)')+content+'<button onclick="notebook()">Notebook</button>')
+}
+function restore(i){const {j,r}=logs[i];loadPreset(5);c=copy(j.c);modified=true;active=j.at>=0?j.at:c.g.length-1;shots=j.shots;focusQ=c.g[active]?.[1]||0;if(j.at<0){results={...j,counts:r[0].counts};view=1}lab();el('modal').close()}
+function sweep(){
+ let choices=c.g.map(([g,q],i)=>g.startsWith('R')?`<option value="${i}" ${i===active?'selected':''}>Gate ${i+1} · ${g} on q${q}</option>`:'').join('');
+ modal('Experiment sweep',`<p>Vary one rotation from 0° to 360°, or replay a single circuit. Keep the seed fixed to reproduce the same samples.</p><div class="list">
+ <label class="item spread wrap">Rotation<select id="at">${choices}<option value="-1">Single circuit</option></select></label>
+ <label class="item spread wrap">Step size<select id="step">${[15,30,45,60,90].map(t=>`<option value="${t}" ${t===30?'selected':''}>${t}°</option>`).join('')}</select></label>
+ <label class="item spread wrap">Seed<input type="number" id="seed" value="42" min="1" max="1000000000"></label></div>
+ <p>${shots} shots per point · q0 rightmost · ${ready?'Blood Browser available':'Start Lab.cmd enables Blood Browser replay.'}</p><div class="row wrap"><button onclick="experiment(false)">Run locally</button><button class="primary" ${ready?'':'disabled'} onclick="experiment(true)">Run in Blood Browser</button></div><p id="msg" role="status"></p>`)
+}
+async function experiment(remote,j){
+ if(!j)j={c:copy(c),at:+el('at').value,step:+el('step').value,shots,seed:+el('seed').value};
+ if(!Number.isInteger(j.seed)||j.seed<1||j.seed>1e9){el('msg').textContent='Choose a whole seed from 1 to 1,000,000,000.';return}
+ modal('Running experiment','<p id="pending">Calculating probabilities and sampling measurements…</p>');let mark=el('pending');
+ try{let r=remote?await api('replay',j):replay(j),engine=remote?'Blood Browser':'Local';
+ if(remote){
+ const ref=replay(j);if(r.length!==ref.length||r.some((a,i)=>a.counts.some((v,k)=>ref[i].counts[k]!==v||Math.abs(a.p[k]-ref[i].p[k])>1e-8)))throw Error('The two engines disagree. This replay has not been saved.')
+ }
+ save(j,r,engine);if(mark.isConnected)report(logs[0])
+ }catch(e){if(mark.isConnected)mark.textContent=e.message}
+}
+function report(entry,k=0){
+ latest=entry;let {j,r,engine}=entry,one=j.at<0;
+ const X=i=>47+i*506/(r.length-1||1),Y=v=>201-v*179;
+ modal(one?'Circuit replay':'Rotation sweep',`<div class="spread wrap"><p>${engine} · ${j.shots} shots · seed ${j.seed} · q0 rightmost</p>${one?'':`<select aria-label="Outcome" onchange="report(latest,+this.value)">${opts(r[0].p.map((v,t)=>'|'+labelBits(t,j.c.n)+'⟩'),k)}</select>`}</div>
+ <p>${j.c.g.map(([g,q,a],i)=>g+' q'+q+(g==='CX'?' from q'+a:g[0]==='R'?i===j.at?' (swept)':' '+a+'°':'')).join(' → ')||'Blank circuit'}</p>
+ ${one?r[0].p.map((v,i)=>`<div class="spread item">|${labelBits(i,j.c.n)}⟩ <span>${pct(v)} predicted</span><b>${r[0].counts[i]} observed</b></div>`).join(''):`<svg class="chart" viewBox="0 0 580 240" font-size="13" fill="#52617c">${[0,.25,.5,.75,1].map(v=>`<path d="M47 ${Y(v)}h506" stroke="#dfe3ef"/><text x="0" y="${Y(v)+5}">${pct(v)}</text>`).join('')}${[0,90,180,270,360].map(v=>`<text x="${47+506*v/360}" y="228" text-anchor="middle">${v}°</text>`).join('')}<polyline fill="none" stroke="#593cdc" stroke-width="3" points="${r.map((t,i)=>X(i)+','+Y(t.p[k])).join(' ')}"/>${r.map((t,i)=>`<circle cx="${X(i)}" cy="${Y(t.counts[k]/j.shots)}" r="4.8" fill="#098798" stroke="white"><title>${t.angle}° · ${t.counts[k]} shots</title></circle>`).join('')}</svg><p><b style="color:#5741d9">Violet line</b> shows predicted odds. <b style="color:#087282">Teal dots</b> show observed frequencies.</p>`}
+ ${engine==='Blood Browser'?'<p>Verified against the local simulation with the same seed.</p>':''}<div class="row wrap"><button onclick="csv()">Export CSV</button><button onclick="notebook()">Notebook</button><button class="primary" onclick="experiment(ready,latest.j)">Replay ${ready?'in Blood Browser':'locally'}</button></div>`)
+}
+function csv(){const {j,r,engine}=latest;let rows=['engine,qubits,circuit,swept_gate_index,step,angle,seed,shots,bits_q0_last,probability,count'];r.forEach(t=>t.p.forEach((v,k)=>rows.push([engine,j.c.n,j.c.g.map(g=>g.join(':')).join(' '),j.at,j.step,t.angle,j.seed,j.shots,labelBits(k,j.c.n),v,t.counts[k]].join(','))));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='qubit-lab-'+j.seed+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+const tasks=[
+ ['Make a fair coin','Start with one qubit. Give 0 and 1 equal probability.',1,'A Hadamard mixes the two amplitudes.',s=>c.n===1&&Math.abs(s.p[0]-.5)<1e-8,'Both amplitudes have the same magnitude. A short run can still favor one bit.'],
+ ['Reveal a hidden phase','Use two H gates and one Z gate to make 1 certain.',1,'Place the phase flip between two Hadamards.',s=>c.n===1&&c.g.map(g=>g[0]).join('')==='HZH'&&s.p[1]>.999999,'Z reverses the sign of one branch. The last H cancels the amplitude of 0.'],
+ ['Connect two qubits','Make only 00 and 11 possible, each with 50% probability.',2,'Apply H to q0. Add CX and set its target to q1 with q0 as control.',s=>c.n===2&&[0,3].every(i=>Math.abs(s.p[i]-.5)<1e-8),'Each bit alone is random. The pair agrees every time in the Z basis.'],
+ ['Design for a line','Make 000 and 111 equally likely. Use only neighboring CX gates on q0–q1–q2.',3,'Put H on q0 and pass the correlation along the line with two CX gates.',s=>c.n===3&&[0,7].every(i=>Math.abs(s.p[i]-.5)<1e-8)&&c.g.every(([g,q,a])=>g!=='CX'||Math.abs(q-a)===1),'This layout creates the GHZ state up to relative phase, with no extra routing on a line.']
+];
+let solved=new Set();
+function challenges(){app.innerHTML=intro('Challenges','Build a circuit to match each target. Check your solution against exact probabilities.')+`<div class="panel">${tasks.map(([t,d,n],i)=>`<div class="item spread wrap" style="padding:23px 5px"><div><small>${solved.has(i)?'Solved · ':''}${n} qubit${n===1?'':'s'}</small><h2>${t}</h2><p style="font-weight:400;margin-top:5px">${d}</p></div><div class="row"><button onclick="modal('Hint',tasks[${i}][3])">Hint</button><button class="primary" onclick="startTask(${i})">Try it ${icon('right')}</button></div></div>`).join('')}</div>`}
+function startTask(i){loadPreset(5);task=i;c.n=tasks[i][2];lab()}
+function checkGoal(){let t=tasks[task],pass=t[4](evolve(c));if(pass)solved.add(task);modal(pass?'Solved · '+t[0]:'Try another change',`<p>${pass?t[5]:t[3]}</p><div class="row"><button onclick="el('modal').close()">Back to circuit</button>${pass?'<button class="primary" onclick="nav(1)">More challenges</button>':''}</div>`)}
+let edges=[1,1,0],err=1;
+const links=[[0,1],[1,2],[0,2]];
+function chip(){if(c.n>3){app.innerHTML=intro("Chip design","This model has three sites. Return to the visualizer, or load a three-qubit example to replace the current circuit.",'<button onclick="nav(5)">Visualizer</button><button onclick="loadPreset(4);nav(2)">Load GHZ</button>');return}
+ const coords=[[71,252],[250,57],[429,252]],isLink=(q,a)=>edges[links.findIndex(([x,y])=>x===Math.min(q,a)&&y===Math.max(q,a))];
+ const pairs=c.g.filter(g=>g[0]==='CX'),routes=pairs.map(([,q,a])=>isLink(q,a)?1:isLink(q,3-q-a)&&isLink(a,3-q-a)?7:0);
+ const count=routes.reduce((a,b)=>a+b,0),blocked=routes.includes(0);
+ app.innerHTML=intro('Chip design','Toggle a coupler to see how connectivity changes the cost of your circuit.',`<button onclick="nav(0)">Edit circuit</button><button class="primary" onclick="loadPreset(4);nav(2)">Load GHZ example</button>`)+`<div class="grid"><div class="panel space"><div class="spread"><h2>Physical connections</h2><select aria-label="Chip layout" class="small" onchange="edges=this.value==='1'?[1,1,1]:[1,1,0];chip()"><option value="0">Line</option><option value="1" ${edges.every(Boolean)?'selected':''}>Triangle</option>${!edges.every(Boolean)&&edges.join('')!=='110'?'<option selected disabled>Custom</option>':''}</select></div>
+ <svg class="chart" viewBox="0 0 500 320">${links.map(([a,b],i)=>`<g onclick="edges[${i}]^=1;chip()" style="cursor:pointer"><polyline points="${coords[a]} ${coords[b]}" stroke="transparent" stroke-width="32"/><polyline points="${coords[a]} ${coords[b]}" stroke="${edges[i]?'#74e6e1':'#99afd6'}" stroke-width="${edges[i]?6:2}" stroke-dasharray="${edges[i]?'':'7 7'}"/></g>`).join('')}${coords.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><circle r="42" fill="#6d85ff33" stroke="#b8cafd"/><circle r="32" fill="#283d75" stroke="#77f3ea" stroke-width="2"/><text fill="white" y="7" text-anchor="middle" font-size="20">q${i}</text></g>`).join('')}</svg>
+ <div class="row wrap">${links.map(([a,b],i)=>`<button class="small" aria-pressed="${!!edges[i]}" onclick="edges[${i}]^=1;chip()">q${a}–q${b} · ${edges[i]?'on':'off'}</button>`).join('')}</div></div>
+ <div class="panel prose"><h2>Routing estimate</h2><p>${c.n} logical qubit${c.n>1?'s':''} · ${pairs.length} requested CX gates</p>
+ ${!pairs.length?'<p>Single-qubit gates need no couplers. Load the GHZ example to route a two-qubit gate.</p>':pairs.map(([,q,a],i)=>`<div class="spread item"><strong>q${a} → q${q}</strong><span>${['No path','Direct · 1 CX'][routes[i]]||'Via q'+(3-q-a)+' · 7 CX'}</span></div>`).join('')}
+ <div class="rule"></div><div class="metric">${blocked?'Disconnected':count+' physical CX gates'}</div>
+ <label class="range">Error per CX <input aria-label="Assumed CX error" type="range" style="flex:1" min="0" max="10" step=".1" value="${err}" oninput="err=+this.value;el('err').textContent=err+'%';el('chance').textContent=pct(Math.pow(1-err/100,${count}))"><b id="err">${err}%</b></label>
+ <p ${blocked?'hidden':''}>Chance of zero CX faults <b id="chance">${pct(Math.pow(1-err/100,count))}</b></p><small>Illustrative independent errors only. This estimate omits single-qubit errors, decoherence and readout.</small></div></div>
+ <div class="panel prose" style="margin:20px 0;max-width:none"><h2>Why seven?</h2><p>On this three-site chip a remote CX can swap the control to the middle site, apply CX, then swap back. Each SWAP uses three CX gates. This simple route restores the initial layout and may cost more than an optimized route.</p><button onclick="startTask(3)">Try a routing challenge ${icon('right')}</button></div>`
+}
+let pulses=[],pulse=0;
+function generate(){pulses=Array.from({length:12},()=>[0,0,0,0].map(()=>Math.random()<.5?0:1));pulse=0;keys()}
+function keys(){
+ if(!pulses.length)return generate();
+ const [a,s,r,u]=pulses[pulse],symbol=(b,i)=>b?i?'−':'+':i?'1':'0',bit=t=>t[1]===t[2]?t[0]:t[3];
+ const both=pulses.filter(t=>t[1]===t[2]),match=s===r;
+ const polar=(x,b,i)=>`<g transform="translate(${x},100)"><circle r="47" fill="#24396a" stroke="#a5bafa"/><g transform="rotate(${b?(i?-45:45):i?90:0})"><path d="M0 -35V35M-5 -29L0 -35L5 -29M-5 29L0 35L5 29" fill="none" stroke="#79ede4" stroke-width="4" stroke-linecap="round"/></g></g>`;
+ app.innerHTML=intro('Quantum keys','Step through BB84 preparation, measurement and basis sifting with 12 simulated photons.',`<button onclick="generate()">${icon('reset')} New batch</button><button class="primary" onclick="pulse=(pulse+1)%12;keys()">Next photon ${icon('right')}</button>`)+`<div class="grid"><div class="panel space"><div class="spread"><h2>Photon ${pulse+1} of 12</h2><small>Ideal channel</small></div><svg class="chart" viewBox="0 0 560 220">
+ <path d="M120 100H440" stroke="#6f88c6" stroke-dasharray="6 6"/>${polar(74,s,a)}${polar(486,r,bit(pulses[pulse]))}<g fill="#fff" font-size="16" text-anchor="middle"><text x="74" y="27">Alice</text><text x="486" y="27">Bob</text><text x="74" y="181">|${symbol(s,a)}⟩</text><text x="486" y="181">Bit ${bit(pulses[pulse])}</text><text x="280" y="62">${s?'X':'Z'} basis → ${r?'X':'Z'} basis</text><text x="280" y="153" fill="#8ff2ea">${match?'Same basis · keep':'Different bases · discard'}</text></g><circle r="8" fill="#69fff1" cy="100" cx="280">${matchMedia('(prefers-reduced-motion: reduce)').matches?'':'<animate attributeName="cx" from="135" to="425" dur="1.2s" fill="freeze"/>'}</circle></svg></div>
+ <div class="panel prose"><h2>Predict Bob’s bit</h2><p>Alice sends bit ${a} in the ${s?'diagonal X':'rectilinear Z'} basis. Bob measures in ${r?'X':'Z'}.</p><p>${match?'The bases agree. In this ideal model Bob gets the same bit every time.':'The bases differ. Each result has probability ½, even when Bob happens to get the same bit.'}</p><div class="row wrap"><button onclick="pulses[pulse][2]^=1;keys()">Switch Bob’s basis</button><button onclick="pulses[pulse][3]=Math.random()<.5?0:1;keys()">Repeat trial</button></div></div></div>
+ <div class="panel" style="margin:20px 0"><div class="spread"><h2>Basis sifting</h2><strong>${both.length} of 12 kept</strong></div><p class="meta">Select a photon number to inspect it. Z uses vertical and horizontal polarization. X uses the two diagonals.</p><div class="scroll flow"><div class="strip">${['Photon','Alice bit','Alice basis','Bob basis','Bob bit','Sifted bits'].map((name,k)=>'<small>'+name+'</small>'+pulses.map((t,i)=>k===0?`<button class="cell ${pulse===i?'primary':''}" onclick="pulse=${i};keys()">${i+1}</button>`:`<span class="cell ${k===5?t[1]===t[2]?'kept':'lost':''}">${[0,t[0],'ZX'[t[1]],'ZX'[t[2]],bit(t),t[1]===t[2]?t[0]:'×'][k]}</span>`).join('')).join('')}</div></div><small>Teaching model only. Real key distribution requires authenticated communication and additional processing. These visible bits are never secret and must not be used as a key.</small></div>`
+}
+const reading=[['Single-qubit amplitudes and phase','https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information'],['Quantum key distribution','https://quantum.cloud.ibm.com/learning/en/modules/computer-science/quantum-key-distribution'],['Bell’s inequality with Qiskit','https://quantum.cloud.ibm.com/learning/en/modules/quantum-mechanics/bells-inequality-with-qiskit'],['Mapping circuits to hardware','https://quantum.cloud.ibm.com/learning/en/courses/quantum-computing-in-practice/running-quantum-circuits'],['IBM Quantum Composer','https://quantum.cloud.ibm.com/docs/en/guides/composer'],['Quirk circuit simulator','https://github.com/Strilanc/Quirk']];
+let extra=[],fetchMsg='';
+async function refresh(){
+ if(!ready)return browserTools();fetchMsg='Collecting module links…';library();
+ try{extra=(await api('links')).filter(u=>!reading.some(a=>a[1]===u)).map(u=>[u.split('/').pop().replaceAll('-',' ').replace(/^./,ch=>ch.toUpperCase()),u]);fetchMsg=extra.length+' additional modules collected by Blood Browser.'}catch(e){fetchMsg=e.message}if(page===4)library()
+}
+function library(){app.innerHTML=intro('Library','Start with these readings or collect more links from IBM Quantum Learning.',`<button class="primary" onclick="refresh()">Collect with Blood Browser</button>`)+`<div class="panel"><div class="spread wrap"><h2>Learning resources</h2><input type="search" style="min-height:38px;border-radius:8px;border:1px solid #c7d0e1;padding:7px 12px" placeholder="Filter by topic" aria-label="Filter resources" oninput="showReading(this.value)"></div><p class="meta" role="status">${fetchMsg||'The local companion fetches the IBM module index and passes only approved link paths to Blood Browser.'}</p><div id="reading" class="list"></div></div>`;showReading('')}
+function showReading(q){el('reading').innerHTML=[...reading,...extra].filter(([t])=>t.toLowerCase().includes(q.toLowerCase())).map(([t,u])=>`<a href="${u}" class="spread item" target="_blank" rel="noopener noreferrer"><span>${t}<small>${new URL(u).hostname}</small></span>${icon('link')}</a>`).join('')||'<p>No titles match. Try another topic.</p>'}
+const labelBits=(i,n=c.n)=>bits(i,n).split('').reverse().join('');
+let stepAt=0,selBit=0,playTimer,verified='',editType=0,inspectQ=0,sourceText='',verifyId=0;
+function fmtAng(d){
+ if(!d)return '0';
+ for(let b=1;b<=64;b++){
+ let a=Math.round(d*b/180);if(Math.abs(a*180/b-d)<1e-10)return (a===1?'':a===-1?'-':a+'*')+'pi'+(b===1?'':'/'+b)
+ }
+ return String(+(d*Math.PI/180).toPrecision(15))
+}
+function source(python=false,circ=c){
+ let header=python?['from math import pi','from qiskit import QuantumCircuit','from qiskit.quantum_info import Statevector','from qiskit import qasm3','','qc = QuantumCircuit('+circ.n+')']:['OPENQASM 3.0;','include "stdgates.inc";','qubit['+circ.n+'] q;'];
+ let lines=circ.g.map(([g,q,a])=>{
+ const k=g.toLowerCase(),rot=g[0]==='R';
+ if(python)return 'qc.'+k+'('+(rot?fmtAng(a)+', ':g==='CX'?a+', ':'')+q+')';
+ return k+(rot?'('+fmtAng(a)+')':'')+' '+(g==='CX'?'q['+a+'], ':'')+'q['+q+'];'
+ });
+ return header.concat(lines,python?['','state = Statevector.from_instruction(qc)','print(state.to_dict())','print(qasm3.dumps(qc))']:[]).join('\n')
+}
+function radians(expr){
+ let a=expr.replace(/\s+/g,'');const number='(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?';
+ let m=a.match(new RegExp('^([+-]?)(?:('+number+')\\*pi|pi(?:\\*('+number+'))?|('+number+'))(?:/('+number+'))?$'));
+ if(!m)throw Error('Use radians, pi/2 or 3*pi/4 for a rotation.');
+ let deg=(m[1]==='-'?-1:1)*(m[4]?Number(m[4])*180/Math.PI:Number(m[2]||m[3]||1)*180)/Number(m[5]||1);
+ if(!Number.isFinite(deg)||Math.abs(deg)>360000)throw Error('Invalid angle or denominator.');
+ deg=((deg%720)+720)%720;return deg>360?deg-720:deg
+}
+function parseCircuit(s){
+ if(s.length>15000)throw Error('Use a program shorter than 15,000 characters.');
+ let raw=s.replace(/\/\/[^\n]*/g,'').trim();
+ if(!raw.endsWith(';'))throw Error('End each statement with a semicolon.');
+ let lines=raw.slice(0,-1).split(';').map(t=>t.trim());
+ if(!/^OPENQASM\s+3(?:\.0)?$/.test(lines.shift()))throw Error('Begin with OPENQASM 3.0;');
+ if(!/^include\s+"stdgates\.inc"$/.test(lines.shift()))throw Error('Include "stdgates.inc" after the header.');
+ let n=0,reg='',g=[],classical=null,measured=false;
+ for(let i=0;i<lines.length;i++){
+  const l=lines[i],bad=msg=>{throw Error('Statement '+(i+3)+' · '+msg)};
+  let m=l.match(/^qubit\s*\[\s*([1-5])\s*\]\s+([a-zA-Z_]\w*)$/);
+  if(m&&!n){n=+m[1];reg=m[2];continue}
+  m=l.match(/^bit\s*\[\s*([1-5])\s*\]\s+([a-zA-Z_]\w*)$/);
+  if(m&&!classical&&!g.length){classical=[+m[1],m[2]];continue}
+  if(!n)bad('Declare one register, e.g. qubit[2] q; (1–5 qubits).');
+  if(measured)bad('Only a final whole-register measurement is supported.');
+  if(classical&&classical[0]===n&&l.replace(/\s+/g,'')===classical[1]+'=measure'+reg){measured=true;continue}
+  let ref=t=>{let v=t.trim().match(/^(\w+)\s*\[\s*(\d+)\s*\]$/);if(!v||v[1]!==reg||+v[2]>=n)bad('Unknown wire. Use '+reg+'[0] through '+reg+'['+(n-1)+'].');return +v[2]};
+  let op=l.match(/^([a-z]+)\s*(?:\(([^()]*)\))?\s+(.+)$/s);
+  if(!op)bad('Check the gate syntax and semicolon.');
+  let name=Object.keys(gates).find(x=>x.toLowerCase()===op[1]),args=op[3].split(',');
+  if(!name||args.length!==(name==='CX'?2:1))bad('Use h, x, y, z, s, t, rx, ry, rz or cx with the correct operands.');
+  if((name[0]==='R')!==(op[2]!==undefined))bad('Only rotations take an angle.');
+  let target=ref(args.at(-1)),a=name==='CX'?ref(args[0]):name[0]==='R'?radians(op[2]):0;
+  if(name==='CX'&&a===target)bad('Control and target must differ.');
+  g.push([name,target,a]);if(g.length>24)bad('This edition supports 24 gates.');
+ }
+ if(!n)throw Error('Add a quantum register.');if(classical&&classical[1]===reg)throw Error('Use different classical and quantum register names.');return {n,g}
+}
+function codePanel(type=0){
+ editType=type;
+ const isPy=type===1;
+ modal(isPy?'Qiskit · Python':'OpenQASM 3',`<div class="row wrap"><button onclick="codePanel(0)" class="${isPy?'':'primary'}">OpenQASM 3</button><button onclick="codePanel(1)" class="${isPy?'primary':''}">Qiskit Python</button><button onclick="downloadSource()">Download</button></div>
+ <p>${isPy?'Generated Python for the current circuit. Run with the Qiskit SDK to print the statevector and OpenQASM.':'Paste or import a circuit. Angles are in radians. Visualize replaces the current circuit with the parsed gates.'}</p>
+ <textarea id="src" spellcheck="false" aria-label="Circuit source" ${isPy?'readonly':''}></textarea>
+ <p class="smalltext" id="srcMsg" role="status">${isPy?'Python is export only.':'Supported subset · 1–5 qubits, 24 gates. h, x, y, z, s, t, rx, ry, rz, cx. A terminal whole-register measurement shows the state just before readout.'}</p>
+ <div class="row wrap">${isPy?'':`<button class="primary" onclick="applySource()">Visualize circuit ${icon('right')}</button><button onclick="el('openQ').click()">Open .qasm</button><input hidden type="file" accept=".qasm,.qasm3,.txt" id="openQ" onchange="readQ(this.files[0])">`}<button onclick="copySource()">Copy code</button></div>`);
+ el('src').value=source(isPy)
+}
+async function readQ(file){if(file){if(file.size>15000)return el('srcMsg').textContent='File too large. Choose a small OpenQASM circuit.';el('src').value=await file.text()}}
+async function copySource(){try{await navigator.clipboard.writeText(el('src').value);el('srcMsg').textContent='Copied.'}catch{el('src').select();el('srcMsg').textContent='Press Ctrl+C to copy the selected code.'}}
+function downloadSource(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([el('src').value],{type:'text/plain'}));a.download='circuit.'+(editType?'py':'qasm');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+function applySource(){try{
+ let next=parseCircuit(el('src').value);c=next;active=c.g.length-1;focusQ=0;modified=true;results=null;undo=[];pi=5;task=-1;view=0;stateKey='';nav(5)
+ }catch(e){el('srcMsg').textContent=e.message;el('srcMsg').style.color='#a22431'}}
+const nativeIndex=(k,n=c.n)=>parseInt(bits(k,n).split('').reverse().join(''),2);
+const signature=()=>JSON.stringify(c);
+async function validateQ(){
+ if(token.length!==48)return modal('Qiskit verification','Open the local companion with Start Lab.cmd to compare every state against Python Qiskit.');
+ const saved=signature(),id=++verifyId;let item=el('qverify');item.disabled=true;item.textContent='Checking…';
+ try{
+  const r=await api('qiskit',{c,at:-1,step:30,shots:1,seed:1});
+  if(saved!==signature()||id!==verifyId)return;
+  let worst=0;if(r.states.length!==frames.length)throw Error('Gate counts differ.');
+  r.states.forEach((v,i)=>v.forEach(([x,y],k)=>{let j=nativeIndex(k);worst=Math.max(worst,Math.hypot(frames[i].r[j]-x,frames[i].i[j]-y))}));
+  if(!(worst<1e-8))throw Error('Statevector mismatch. Maximum amplitude difference '+worst);
+  verified=saved;item.textContent='Qiskit verified';modal('Qiskit verified',`<p>Qiskit ${r.version} matched all ${r.states.length} states, including the initial state. The maximum absolute difference in complex amplitude was ${worst.toExponential(2)}.</p><p>The companion applied each gate with Qiskit and compared the entire vector after reconciling bit order.</p>`)
+ }catch(e){item.textContent='Verify with Qiskit';modal('Qiskit check',e.message)}finally{item.disabled=false}
+}
+
+let frames=[],stateKey='',traceQ=0;window.addEventListener('resize',()=>{if(page===5&&el('timeline')){timeline();jump(stepAt)}});
+function toTrace(){nav(5)}
+function trace(){
+ clearInterval(playTimer);playTimer=null;
+ if(stateKey!==signature()){stepAt=c.g.length;stateKey=signature();selBit=0;focusQ=0}
+ frames=Array.from({length:c.g.length+1},(_,i)=>evolve({n:c.n,g:c.g.slice(0,i)}));
+ app.innerHTML=intro('Statevector visualizer',c.n+(c.n===1?' qubit':' qubits')+' · '+c.g.length+' gates · Qiskit order (q0 on the right)',`<button onclick="codePanel(0)">OpenQASM 3</button><button onclick="codePanel(1)">Qiskit Python</button><button class="primary" onclick="nav(0)">Edit circuit ${icon('right')}</button>`)+
+ `<div class="traceGrid"><div class="stack"><section class="panel tracePanel"><div class="spread wrap"><div class="row"><h2>State evolution</h2>${btn('traceHelp()','How to read the phase disks','info')}</div><div class="row"><select class="small" aria-label="Load example" onchange="if(this.value!==''){loadPreset(+this.value);nav(5)}"><option value="">Load example</option>${presets.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')}</select><button class="small" onclick="sweep()">${icon('wave')}Sweep</button></div></div>
+ <div id="timeline" class="scroll"></div>
+ <div class="legend row wrap"><span>Disk area = probability</span><span>Hand angle = phase</span><span class="grow"></span><button class="small" onclick="notebook()">Notebook</button></div>
+ <div class="transport row">${btn('jump(stepAt-1)','Previous gate','left')}<button id="play" onclick="playSteps()" class="primary small">Play</button>${btn('jump(stepAt+1)','Next gate','right')}<input class="grow" type="range" min="0" max="${c.g.length}" value="${stepAt}" aria-label="Gate step" id="cursor" oninput="jump(+this.value)"><span id="counter" class="mono"></span></div>
+ </section>
+ <section class="panel"><div class="spread wrap"><h2 id="gateName"></h2><button class="small" id="qverify" onclick="validateQ()">${signature()===verified?'Qiskit verified':'Verify with Qiskit'}</button></div><div id="details"></div></section></div>
+ <div class="stack"><section class="panel space compact"><div class="spread"><h2>Reduced state</h2><div class="tools"><select class="small" aria-label="Inspect a qubit" onchange="focusQ=+this.value;frameDetails()">${opts(qubits(),focusQ)}</select>${btn('sphereInfo()','Read the sphere','info')}</div></div><div class="universe" id="orb"></div><div class="coords" id="coords"></div><div class="caption" id="caption"></div></section><section class="panel" id="pairs"></section></div></div><div class="foot spread wrap"><span>Pure-state simulation · Select any disk to inspect a basis amplitude.</span><button class="flat" onclick="nav(2)">Inspect chip ${icon('right')}</button></div>`;
+ timeline();jump(stepAt)
+}
+function traceHelp(){modal('Read state evolution','<p>Each column is a snapshot of the full state after one operation. Read left to right. Each row is one possible bit string, with q0 on the right.</p><p>Filled area gives the probability. The hand points right at zero phase, up at +90° and left at 180°. An empty outline means zero amplitude. Only relative phase affects measurement predictions.</p><p>The sphere displays a single reduced qubit. Purity is 1 for a pure qubit and ½ for a maximally mixed qubit. The correlation panel shows the Z covariance, which can miss correlations in other bases.</p>')}
+function disk(s,k){
+ let p=s.p[k],phase=Math.atan2(s.i[k],s.r[k]),r=22*Math.sqrt(p),hue=(260-phase*180/Math.PI+360)%360;
+ return `<svg viewBox="0 0 52 52" width="50" height="50" aria-hidden="true"><circle cx="26" cy="26" r="22" stroke="#cbd4eb" fill="#f7f9ff"/>${p>1e-14?`<circle cx="26" cy="26" r="${r}" fill="hsl(${hue} 76% 65%)"/><line x1="26" y1="26" x2="${26+21*Math.cos(phase)}" y2="${26-21*Math.sin(phase)}" stroke="#151c40" stroke-width="2.2" stroke-linecap="round"/><circle cx="26" cy="26" r="2.4" fill="#151c40"/>`:''}</svg>`
+}
+function timeline(){
+ const width=Math.max(innerWidth<540?46:65,Math.min(91,(el('timeline').clientWidth-78)/frames.length)),N=1<<c.n;
+ el('timeline').style.setProperty('--wires',((c.n===5?75:60)+width*frames.length)+'px');const row=(label,kind,render)=>`<div class="trRow ${kind}" style="grid-template-columns:${c.n===5?75:60}px repeat(${frames.length},minmax(${width}px,1fr))"><span class="trLab">${label}</span>${frames.map((s,i)=>`<button class="trBtn" data-col="${i}" ${render(s,i)}</button>`).join('')}</div>`;
+ let h=row('Step','ticks',(_,i)=>`onclick="jump(${i})">${i||'In'}`);
+ h+='<div class="pinnedWires">'+qubits().map((q,j)=>row(q,'trackQ',(_,i)=>{
+ const g=c.g[i-1];let label='';
+ if(!g)label='<span class="trGate initial">|0⟩</span>';
+ else if(g[0]==='CX'){
+ let mn=Math.min(g[1],g[2]),mx=Math.max(g[1],g[2]);
+ if(j>=mn&&j<=mx)label=`<i class="trCouple" style="top:${j===mn?'50%':'0'};bottom:${j===mx?'50%':'0'}"></i>`;
+ if(g[2]===j)label+='<span class="trCtl"></span>';
+ if(g[1]===j)label+='<span class="trGate cx">⊕</span>';
+ }else if(g[1]===j)label=`<span class="trGate ${cls(g[0])}">${g[0]}</span>`;
+ return `onclick="jump(${i})" aria-label="Step ${i}, ${q}">${label}`
+ })).join('');
+ h+='</div><div class="divider"></div>';
+ for(let k=0;k<N;k++){
+ let index=nativeIndex(k);
+ h+=row('|'+bits(k)+'⟩','trState',(s,i)=>`data-k="${k}" onclick="selBit=${k};jump(${i})" title="Step ${i} · |${bits(k)}⟩ · ${pct(s.p[index])}">${disk(s,index)}`)
+ }
+ el('timeline').innerHTML=h
+}
+function jump(i){
+ stepAt=Math.max(0,Math.min(c.g.length,i));el('cursor').value=stepAt;el('counter').textContent=stepAt+'/'+c.g.length;
+ let wrap=el('timeline');for(let b of wrap.querySelectorAll('[data-col]')){let same=+b.dataset.col===stepAt;b.classList.toggle('now',same);b.classList.toggle('picked',same&&+b.dataset.k===selBit)}
+ let t=wrap.querySelector('.ticks .now'),x=t.getBoundingClientRect(),y=wrap.getBoundingClientRect();if(x.left<y.left+72)wrap.scrollLeft+=x.left-y.left-80;if(x.right>y.right)wrap.scrollLeft+=x.right-y.right+5;
+ frameDetails()
+}
+function frameDetails(){
+ let s=frames[stepAt],k=nativeIndex(selBit),v=s.xyz[focusQ],g=c.g[stepAt-1],purity=(1+v.reduce((a,b)=>a+b*b,0))/2;
+ draw(v);
+ el('caption').innerHTML=`<strong>q${focusQ} · purity ${f(purity)}</strong><p>${purity<.999999?'Entangled with the other qubits':'Pure local state'} · P(1) = ${pct((1-v[2])/2)}</p>`;
+ el('gateName').textContent=g?'Step '+stepAt+' · '+source().split('\n')[stepAt+2]:'Input · all zeros';
+ let ph=s.p[k]<1e-14?'Undefined':+(Math.atan2(s.i[k],s.r[k])*180/Math.PI).toFixed(2)+'°';
+ el('details').innerHTML=`<div class="details"><div><small>Basis state</small><div class="ket">|${bits(selBit)}⟩</div></div><div><small>Amplitude</small><div class="mono">${f(s.r[k])} ${s.i[k]<-.0005?'−':'+'} ${f(Math.abs(s.i[k]))}i</div></div><div><small>Probability</small><div class="mono">${pct(s.p[k])}</div></div><div><small>Phase</small><div class="mono">${ph}</div></div></div>`;
+ let rows='';
+ for(let j=0;j<c.n;j++)if(j!==focusQ){
+ let zz=s.p.reduce((a,b,i)=>a+b*((i>>(c.n-1-j)^i>>(c.n-1-focusQ))&1?-1:1),0)-v[2]*s.xyz[j][2];
+ rows+=`<div class="row corr"><span>q${focusQ} · q${j}</span><span class="grow"><i style="left:${50+50*Math.min(0,zz)}%;width:${Math.abs(zz)*50}%;background:${zz<0?'#c76a31':'#5d45db'}"></i></span><code>${f(zz)}</code></div>`
+ }
+ el('pairs').innerHTML=`<div class="spread"><h2>Z correlations</h2>${btn('traceHelp()','Understand Z covariance','info')}</div>${rows||'<p>Load a circuit with two or more qubits to see correlations.</p>'}<small>Covariance from −1 to +1 · zero at center</small>`
+}
+function playSteps(){
+ if(playTimer){clearInterval(playTimer);playTimer=null;el('play').textContent='Play';return}
+ if(stepAt===c.g.length)jump(0);if(!c.g.length)return;
+ el('play').textContent='Pause';playTimer=setInterval(()=>{jump(stepAt+1);if(stepAt>=c.g.length)playSteps()},850)
+}
+
+boot();loadPreset(6);nav(location.hash==='#lab'?0:location.hash==='#keys'?3:5)
+</script></body></html>
+
