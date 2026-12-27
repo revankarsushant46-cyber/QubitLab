@@ -110,3 +110,24 @@ def score(phys, lookup):
         loss-=math.log1p(-error)
     return loss,max(free)
 
+
+# Rank only the layouts that were actually compiled, never the unsearched space.
+OBJECTIVES = {
+    'gate-error': lambda row: (row['loss'], row['ns'], row['two'], row['depth']),
+    'duration': lambda row: (row['ns'], row['loss'], row['two'], row['depth']),
+    'two-qubit': lambda row: (row['two'], row['loss'], row['ns'], row['depth']),
+}
+
+def rank_layout_trials(rows, objective):
+    """Return winning index and non-dominated indices over (loss, latency, 2Q).
+    Stable input order resolves exact ties. Loss is -log(success), avoiding
+    saturation when the probability product underflows on long circuits.
+    """
+    check(isinstance(objective, str) and objective in OBJECTIVES, 'Unknown placement objective.')
+    check(bool(rows), 'No compiled placement candidates.')
+    metrics = [(r['loss'], r['ns'], r['two']) for r in rows]
+    frontier = [i for i, m in enumerate(metrics)
+                if not any(all(a <= b for a, b in zip(other, m))
+                           and any(a < b for a, b in zip(other, m))
+                           for j, other in enumerate(metrics) if j != i)]
+    return min(range(len(rows)), key=lambda i: OBJECTIVES[objective](rows[i])), frontier

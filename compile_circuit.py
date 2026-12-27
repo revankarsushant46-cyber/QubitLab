@@ -128,9 +128,12 @@ def analyze(spec):
         require(type(at)==int and 0<=at<=qc.size(),'Snapshot index out of range.')
         return snapshot(qc,at)
     profile=spec.get('calibration')
+    objective=spec.get('objective','gate-error')
+    require(isinstance(objective,str) and objective in ('gate-error','duration','two-qubit'),'Unknown placement objective.')
+    require(objective=='gate-error' or (profile is not None and spec.get('layout')=='weighted'),'Alternate objectives require calibrated placement search.')
     lookup=None
     if profile is not None:
-        from calibration import build_target, candidate_layouts, score
+        from calibration import build_target, candidate_layouts, score, rank_layout_trials
         device,lookup,cal_edges=build_target(profile,n,spec.get('basis'))
         edges=target(n,{'topology':'custom','edges':cal_edges})
     else:
@@ -162,15 +165,20 @@ def analyze(spec):
             if phys.size()>4000 and len(candidates)>1:
                 continue
             loss,elapsed=score(phys,lookup) if lookup else (0,0)
-            trials.append((loss,elapsed,phys.depth(),label,phys))
+            trials.append(dict(loss=loss,ns=elapsed,depth=phys.depth(),label=label,phys=phys,
+                               two=sum(len(i.qubits)==2 for i in phys.data)))
         require(trials,'No candidate met the 4000-operation limit.')
-        loss,elapsed,_,winner,phys=min(trials,key=lambda x:x[:3])
+        best,frontier=rank_layout_trials(trials,objective) if lookup else (0,[0])
+        trial=trials[best]
+        loss,elapsed,winner,phys=trial['loss'],trial['ns'],trial['label'],trial['phys']
         require(phys.size()<=4000,'Routed circuit exceeds 4000 instructions. Reduce circuit size or increase connectivity.')
         data=summarize(phys,clock,lookup)
         if lookup:
-            data.update(score=math.exp(-loss),winner=winner,candidates=[
-                dict(label=label,score=math.exp(-l),ns=t,depth=d,two=sum(len(i.qubits)==2 for i in p.data),
-                     initial=p.layout.initial_index_layout() if p.layout else list(range(n))) for l,t,d,label,p in trials])
+            data.update(score=math.exp(-loss),winner=winner,objective=objective,candidates=[
+                dict(label=row['label'],score=math.exp(-row['loss']),loss=row['loss'],ns=row['ns'],
+                     depth=row['depth'],two=row['two'],pareto=i in frontier,
+                     initial=row['phys'].layout.initial_index_layout() if row['phys'].layout else list(range(n)))
+                for i,row in enumerate(trials)])
         init=phys.layout.initial_index_layout() if phys.layout else list(range(n))
         final=phys.layout.final_index_layout() if phys.layout else list(range(n))
         vec=Operator.from_circuit(phys).data if full else Statevector.from_circuit(phys).data
