@@ -255,9 +255,20 @@ function render(){
  $('digest').textContent='Source SHA-256  '+data.digest.slice(0,16)+'…';
  $('compare').innerHTML=`<div class="tableWrap"><table><thead><tr><th>Level</th><th>Depth</th><th>Gates</th><th>2Q</th><th>2Q depth</th><th>ASAP time</th></tr></thead><tbody>${data.variants.map((x,i)=>`<tr class="${i===level?'active':''}" data-level="${i}" onclick="setLevel(${i})"><td><button aria-label="Inspect level ${i}">L${i}</button></td><td>${x.depth}</td><td>${x.gates}</td><td>${x.two}</td><td>${x.twoDepth}</td><td>${human(x.ns)}</td></tr>`).join('')}</tbody></table></div>`;
  let v=variant();$('proof').className='okbar '+(v.valid?'pass':'fail');
- $('proof').innerHTML=`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8.3"/><path d="${v.valid?'M5 10l3 3 6-6':'M6 6l8 8M6 14l8-8'}"/></svg><div><b>${v.full?'Full unitary':'Zero-input state'} ${v.valid?'matched':'mismatch'} · L${level}</b><br>Max |Δ| = ${v.error.toExponential(2)} after layout and global phase alignment.${v.full?'':' Other input states were not checked.'}</div>`;
+ const probes=v.verification?.probes;
+ $('proof').innerHTML=`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8.3"/><path d="${v.valid?'M5 10l3 3 6-6':'M6 6l8 8M6 14l8-8'}"/></svg><div><b>${v.full?'Full unitary':probes?probes.length+' sampled input'+(probes.length===1?'':'s'):'Zero-input state'} ${v.valid?'matched':'mismatch'} · L${level}</b><br>Max |Δ| = ${v.error.toExponential(2)} after layout and global phase alignment.${v.full?'':probes?' Not a full operator check.':' Other input states were not checked.'}${probes?'<br><button class="text tool" onclick="verificationInfo()">Inspect input probes</button>':''}</div>`;
  $('audit').innerHTML=data.audit?`<button class="text tool" onclick="auditInfo()">${data===fixture?'Saved Blood Browser audit':'Blood Browser'} · ${data.audit.filter(t=>t.valid).length}/4 schedules passed</button>`:'<small>'+(data===fixture?'Compile to run the Blood Browser schedule audit.':'Blood Browser unavailable. Schedules not independently checked.')+'</small>';
  calibrationResults();draw();mapDraw()
+}
+
+function verificationInfo(){
+ const v=variant(),info=v.verification;
+ if(!info?.probes)return;
+ const labels={'zero':'All-zero basis','alternating-basis':'Alternating nonzero basis','complex-product':'Complex product state'};
+ popup('Sampled circuit verification · L'+level,`<p>Each probe is encoded on the initial physical sites, evolved through the routed circuit and decoded from the final sites. A single global phase learned from the all-zero input is applied to every comparison.</p>
+ <div class="tableWrap"><table><thead><tr><th>Input</th><th>Max complex error</th><th>Result</th></tr></thead><tbody>${info.probes.map(p=>`<tr><td>${labels[p.name]}</td><td>${p.error.toExponential(3)}</td><td class="${p.valid?'pass':'fail'}">${p.valid?'Matched':'Mismatch'}</td></tr>`).join('')}</tbody></table></div>
+ <p>Supplemental work estimate: ${info.supplemental_work_estimate.toLocaleString()} / ${info.supplemental_budget.toLocaleString()} amplitude-gate operations per level. ${info.probes.length===3?'All three inputs checked.':'The bounded work allowance skipped '+(3-info.probes.length)+' supplemental input(s).'}</p>
+ <p>This is deterministic sampled verification against the logical circuit, not a proof of equivalence on all inputs or measured hardware fidelity. The full operator check is used for circuits of seven qubits or fewer.</p>`)
 }
 function auditInfo(){
  popup('Blood Browser · Schedule audit','<p>Separate JavaScript checks replay site availability, recompute depth and makespan, count two-qubit gates, and check each coupler against the selected map. This checks scheduling consistency and connectivity. The Qiskit comparison checks the quantum operation.</p>'+data.audit.map(a=>'<p><b>L'+a.level+'</b> · '+a.count+' operations · '+(a.valid?'Passed':escapeHtml(a.errors.join(', ')))+'</p>').join(''))
@@ -357,7 +368,7 @@ function help(){popup('Compiler specifications',`<p>Qiskit ${data.qiskit} import
 cx cy cz ch swap ccx cswap cp crx cry crz cu</pre>
 <p>The example uses historical IBM Lima data from 15 March 2021. For an imported profile, check its capture date and inspect coupler values before interpreting scores.</p><p>Each compile runs Qiskit levels 0 through 3. The target has one site per logical wire. Calibrated runs use directed links and per-instruction timings. Calibrated placement search compares identity, Qiskit auto and distinct weighted layouts; rank those compiled candidates by gate score, shortest schedule or fewest two-qubit gates. Manual targets use bidirectional links. Identity pins q0 to p0 and so on. Auto lets Qiskit choose the initial layout. Custom lists the site for each logical qubit.</p>
 <p>Depth counts parallel layers. Columns split when connectors would overlap. ASAP schedules each operation as soon as its operands are available. Highlighting follows one longest path by duration. Estimates omit pulse alignment, crosstalk and readout.</p>
-<p>Through seven qubits the checker compares the full unitary. Larger jobs compare the state from the all-zero input only. Both remove the final permutation and align global phase. The threshold is a maximum complex error below 10⁻⁸.</p>
+<p>Through seven qubits the checker compares the full unitary. Larger jobs compare the all-zero input plus up to two deterministic nonzero probes within a supplemental work estimate. They explicitly encode the initial placement and decode the final one, and all sampled inputs share one global phase aligned from the zero input. Sampled verification does not establish full equivalence. The threshold is a maximum complex error below 10⁻⁸.</p>
 <p>Ctrl + Enter compiles. Statevector computes ideal intermediate states directly from the logical source. The separate Circuit lab offers smaller-circuit editing and Blood Browser experiments.</p>`)}
 $('src').value=base.source;
 $('src').onscroll=()=>$('numbers').scrollTop=$('src').scrollTop;

@@ -86,6 +86,21 @@ async function main(){
   await page.getByText(/Rank: Schedule time/).waitFor();
   assert.ok(await page.locator('.candidate-winner').count()===1);
   await page.screenshot({path:'qa/compiled-duration.png'});
+  await page.locator('#dialog').getByRole('button',{name:'Close',exact:true}).click();
+  await page.locator('#profile').selectOption('manual');
+  await page.locator('#src').fill('OPENQASM 3.0; include "stdgates.inc"; qubit[8] q; h q[0]; cx q[0],q[7]; rz(pi/7) q[3]; ry(pi/5) q[4];');
+  const probeResponse=page.waitForResponse(r=>r.url().endsWith('/compile')&&r.request().method()==='POST',{timeout:120000});
+  await page.getByRole('button',{name:'Compile',exact:true}).click();
+  const probeResult=await probeResponse;
+  assert.equal(probeResult.status(),200,await probeResult.text());
+  const sampled=await probeResult.json();
+  assert.equal(sampled.n,8);
+  assert.ok(sampled.variants.every(v=>v.valid&&!v.full&&v.verification.probes.length===3&&v.verification.phase_alignment==='shared-zero-input'));
+  await page.getByText('3 sampled inputs matched · L2',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Inspect input probes',exact:true}).click();
+  await page.getByText('Complex product state',{exact:true}).waitFor();
+  assert.ok((await page.locator('#dialog').textContent()).includes('not a proof of equivalence'));
+  await page.screenshot({path:'qa/sample-verification.png'});
   assert.deepEqual(errors,[]);
   console.log('Verified source ZIP views at 390, 1440 and 2560 px; statevector-to-circuit/shot run; actual local Qiskit POST and calibrated duration frontier.');
  }finally{

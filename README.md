@@ -82,12 +82,12 @@ for candidate in level["candidates"]:
           f'{candidate["ns"] / 1000:.2f} µs', f'{candidate["score"]:.2%}')
 ```
 
-Run `python regression.py` to check candidate-ranking and Pareto invariants, QPY and OpenQASM round trips, physical connectivity, layout selection, calibration scoring and invalid inputs. The workbench also exports timing CSV, physical OpenQASM, QPY and JSON reports.
+Run `python regression.py` to check candidate-ranking and Pareto invariants, layout-permutation and phase-corruption tests, QPY and OpenQASM round trips, physical connectivity, layout selection, calibration scoring and invalid inputs. The workbench also exports timing CSV, physical OpenQASM, QPY and JSON reports.
 
 ## Model limits
 
 - **Compiler** · One register, 1–16 qubits, up to 512 straight-line OpenQASM 3 instructions. The [supported gates](Workbench.md#compiler-limits-and-interpretation) exclude measurements, resets and classical control.
-- **Verification** · Through seven qubits, the compiler compares full operators with layout and global phase accounted for. At 8–16 qubits it checks only the all-zero input state.
+- **Verification** · Through seven qubits, the compiler compares full operators with layout and global phase accounted for. At 8–16 qubits it checks the all-zero input plus up to two deterministic nonzero probes within a bounded supplemental work estimate, with one common global-phase alignment across probes. This remains sampled verification, not full operator proof.
 - **Circuit lab** · A separate five-qubit, 24-gate simulator with its own circuit state. The BB84 view illustrates basis choice and sifting. It produces no usable cryptographic keys.
 - **Hardware** · All runs are classical simulations. The local companion binds to loopback and never submits jobs to a QPU.
 

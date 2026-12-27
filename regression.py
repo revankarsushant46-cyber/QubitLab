@@ -103,3 +103,68 @@ for job in [{**spec,'objective':'duration'}, {**cal,'objective':'unknown'},
     except ValueError: continue
     raise AssertionError('unexpected objective acceptance')
 print('Verified 1,200 independent placement ranking/frontier cases, underflow ties, and all three real Qiskit placement objectives.')
+
+# Independently verify explicit little-endian permutation and input-sensitive checks.
+from itertools import permutations
+from qiskit import QuantumCircuit
+import numpy as np
+from verification import mapped_indices, probe_input, verify_probes, PROBE_WORK_BUDGET
+for n in range(1,6):
+    for placement in permutations(range(n)):
+        got=mapped_indices(n,placement)
+        independent=[]
+        for k in range(1<<n):
+            bits=format(k,'0'+str(n)+'b')[::-1]
+            physical=['0']*n
+            for logical_wire,p in enumerate(placement):
+                physical[p]=bits[logical_wire]
+            independent.append(int(''.join(physical[::-1]),2))
+        assert got.tolist()==independent
+for n in (2,8,16):
+    for probe in ('zero','alternating-basis','complex-product'):
+        assert abs(np.linalg.norm(probe_input(n,probe))-1)<1e-12
+
+# A phase-only corruption is invisible on the zero input; it must fail
+# with the shared-phase and nonzero-input probes.
+logical=QuantumCircuit(8)
+bad=QuantumCircuit(8)
+bad.z(0)
+identity=list(range(8))
+result=verify_probes(logical,bad,identity,identity)
+assert result['probes'][0]['valid']
+assert not result['probes'][1]['valid'] and not result['probes'][2]['valid']
+assert result['probes'][1]['error']>1.99
+assert not verify_probes(logical,bad,identity,identity,supplemental_budget=256)['probes'][-1]['valid']
+only_zero=verify_probes(logical,bad,identity,identity,supplemental_budget=255)
+assert len(only_zero['probes'])==1 and only_zero['probes'][0]['valid']
+assert only_zero['supplemental_work_estimate']==0
+
+# Exact physical remapping with a genuinely different input and output permutation.
+logical.h(0);logical.cx(0,6);logical.rz(.42,1);logical.ry(-.21,2)
+initial=[3,6,7,1,0,2,4,5]
+physical=QuantumCircuit(8)
+physical.h(initial[0]);physical.cx(initial[0],initial[6])
+physical.rz(.42,initial[1]);physical.ry(-.21,initial[2])
+physical.swap(3,0)
+final=[0 if p==3 else 3 if p==0 else p for p in initial]
+physical.global_phase=.737
+report=verify_probes(logical,physical,initial,final)
+assert all(p['valid'] for p in report['probes'])
+assert any(not p['valid'] for p in verify_probes(logical,physical,initial,initial)['probes'])
+assert any(not p['valid'] for p in verify_probes(logical,physical,identity,final)['probes'])
+assert report['phase_alignment']=='shared-zero-input'
+assert report['supplemental_work_estimate']<=PROBE_WORK_BUDGET
+
+source8=header+'qubit[8] q; h q[0]; cx q[0],q[7]; rz(pi/7) q[3]; ry(pi/5) q[4];'
+routed=checked(source=source8,topology='ring',layout=[5,2,0,3,4,7,1,6])
+assert all(v['verification']['method']=='statevector-probes' for v in routed['variants'])
+for v in routed['variants']:
+    probes=v['verification']['probes']
+    assert len(probes)==3 and all(p['valid'] for p in probes)
+    assert v['error']==max(p['error'] for p in probes)
+    # Independent Qiskit zero-state layout API agrees with explicit permutation.
+    from qiskit.quantum_info import Statevector
+    qc=qpy.load(io.BytesIO(base64.b64decode(v['qpy'])))[0]
+    assert Statevector.from_circuit(qc).equiv(Statevector.from_instruction(parse(source8)))
+assert run['variants'][0]['verification']['method']=='full-operator'
+print('Verified all permutations through five wires, shared-phase corruption detection, budget boundaries, and all four real eight-wire routed variants.')
